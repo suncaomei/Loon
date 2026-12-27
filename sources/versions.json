@@ -15,6 +15,22 @@
     "bytes": 2497,
     "sha256": "4ba8a07c56583897646c3dca55552b63b712f9520504f2ca33fc51cff958f4e2"
   },
+  "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js": {
+    "bytes": 225518,
+    "sha256": "11c62b5b34016325bc794b5b7a106f92ceead0cc448c29165a03461546deb21d"
+  },
+  "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js": {
+    "bytes": 25016,
+    "sha256": "aca523a4e23ba7a3372e070e2d4f9cb4dfc6ecebef8b7e8d2cb6bd00f9b09d61"
+  },
+  "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js": {
+    "bytes": 29542,
+    "sha256": "27fc22ac5a40364fbe0728d7264e163431656e7b142cde6337ecad11e5d60b78"
+  },
+  "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.js": {
+    "bytes": 260922,
+    "sha256": "f99b893402fe30b783a10faf22a8f18c0fb86d30618f6e057545e04982e9ce7c"
+  },
   "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/plugin/DNS.plugin": {
     "bytes": 17663,
     "sha256": "df7489f2d334e2a8d6556ea46f91c4e6294b2c290b002f95bafe8b4027c2516b"
@@ -30,6 +46,10 @@
   "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/HTTPDNS.Block.list": {
     "bytes": 2314,
     "sha256": "1f22f942384e2f71ead423d3fbd02703734c17f93762975d74556ebcade89b86"
+  },
+  "https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js": {
+    "bytes": 114244,
+    "sha256": "0718c45f50746b86649cd8b66ac38e560787a69acae7fd173a7d9d24b7a8b7dc"
   },
   "https://rule.kelee.one/Loon/Telegram.lsr": {
     "bytes": 1231,

@@ -1,6 +1,6 @@
 # 我的 Loon 规则与插件
 
-[主配置](Config/Loon.lcf) · [分流与插件说明](Docs/分流与插件.md) · [业务规则](rules/) · [插件](plugins/)
+[主配置](Config/Loon.lcf) · [分流与插件说明](Docs/分流与插件.md) · [功能插件](Docs/功能插件.md) · [业务规则](rules/) · [插件](plugins/)
 
 [上游维护说明](Docs/自动更新.md) · [上游版本](sources/versions.json) · [iPhone 实机验收清单](Docs/实机验收.md)
 

@@ -1,0 +1,10 @@
+#!name=节点检测工具
+#!desc=长按节点选择检测项目。通过所选节点发起 HTTPS 查询，地区与服务可达性仅供参考。
+#!author=Suncaomei
+#!tag=实用工具
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/Other_icon/120px/Node_detection_tool.png
+
+[Script]
+generic then script("https://raw.githubusercontent.com/suncaomei/Loon/main/scripts/node.js", "route") with tag="入口与出口", img_url="globe.system", timeout=20
+generic then script("https://raw.githubusercontent.com/suncaomei/Loon/main/scripts/node.js", "geo") with tag="出口地理位置", img_url="location.circle.system", timeout=20
+generic then script("https://raw.githubusercontent.com/suncaomei/Loon/main/scripts/node.js", "services") with tag="服务可达性与地区", img_url="play.circle.system", timeout=20

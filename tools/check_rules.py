@@ -3,6 +3,7 @@ import ipaddress
 import re
 from pathlib import Path
 from check_apps import CASES, check_app
+from check_features import FEATURES, check_feature
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://raw.githubusercontent.com/suncaomei/Loon/main/'
@@ -61,6 +62,9 @@ def main(overrides=None, preview_enabled=True):
             assert icon.startswith("https://raw.githubusercontent.com/Orz-3/mini/0e2bab71d8dbe512db9b5e7a9000a5661dd0e327/Color/") or (icon.startswith(BASE) and (ROOT / icon[len(BASE):]).is_file())
             entries = list(rows(src))
             name = Path(path).stem
+            if name in FEATURES:
+                check_feature(name, entries, opt)
+                continue
             if name.startswith('Clean_') or name in ('Block_HTTPDNS_IP', 'Block_Ads_Enhanced', 'ASN_CN'):
                 assert not enabled, path
             if any(part in ('[MitM]', '[Rewrite]') for part, _ in entries):
@@ -88,6 +92,7 @@ def main(overrides=None, preview_enabled=True):
                 ordered.append((1, rule, opt['policy'], enabled))
     assert paths == {p.relative_to(ROOT).as_posix() for pattern in ('rules/*.lsr','plugins/*.lpx') for p in ROOT.glob(pattern)}
     assert app_checks == set(CASES)
+    assert all('plugins/'+name+'.lpx' in paths for name in FEATURES)
     for name, entries in optional.items():
         for kind, value, action in entries:
             if name == 'ASN_CN':

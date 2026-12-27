@@ -327,7 +327,7 @@ https://raw.githubusercontent.com/suncaomei/Loon/main/rules/China.lsr,policy=DIR
 
 [Plugin]
 # enabled 控制开关。需要固定当前插件版本时使用 pin=true。
-# policy 为插件中的 PROXY 指定出口，自有规则已写明 DIRECT 或 REJECT。
+# policy 为插件中的 PROXY 指定出口。功能插件使用默认代理，Sub-Store 使用兜底后备策略。
 # https://example.com/demo.lpx,policy=默认代理,tag=ExamplePlugin,pin=false,enabled=false
 
 # 基础解析与拦截，默认开启，无需 MitM。
@@ -357,6 +357,13 @@ https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_BaiduMap.lpx
 # 银行应用独立管理。邮储涉及登录主机，若出现证书或连接异常应停用。
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_PSBC.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_CITIC.lpx,enabled=false
+
+# 功能插件默认关闭。节点检测仅手动触发，其他四项需要 MitM。
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/QuickSearch.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Script-Hub.lpx,policy=默认代理,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/BoxJs.lpx,policy=默认代理,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Node_detection_tool.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/TestFlightRegionUnlock.lpx,policy=默认代理,enabled=false
 
 # 官方 Sub-Store 完整版。访问 https://sub.store 需要 MitM 和受信任的本机证书。
 # 请求脚本、同步定时任务及 sub.store 解密声明由上游插件提供。

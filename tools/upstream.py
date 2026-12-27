@@ -19,13 +19,17 @@ SOURCES = {f'{folder}/{name}': [(item['url'], item['minimum']) for item in items
            for folder in ('rules', 'plugins') for name, items in load(folder).items()}
 TARGETS = {url: path for path, sources in SOURCES.items() for url, _ in sources}
 KELEE = set(SETTINGS['kelee_hosts'])
+SCRIPT_URLS = {
+    'https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/' + filename
+    for filename in ('script-hub.js', 'rule-parser.js', 'Rewrite-Parser.js', 'script-converter.js')
+} | {'https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js'}
 
 
 def allowed(url):
     u = urlparse(url)
     if u.scheme != 'https' or u.query or u.fragment:
         return False
-    return u.netloc in KELEE or url.startswith(
+    return url in SCRIPT_URLS or u.netloc in KELEE or url.startswith(
         'https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/')
 
 
@@ -42,6 +46,10 @@ def download(url):
     text = data.decode('utf-8-sig').strip()
     if text.startswith('<') or (url.endswith('.lpx') and '[Rule]' not in text):
         raise ValueError('Invalid response: '+url)
+    if url in SCRIPT_URLS:
+        if len(data) < 1000 or 'function' not in text:
+            raise ValueError('Unexpected JavaScript response: '+url)
+        return data
     if url in MONITOR.values() and (len(data) < 1000 or
             ('[Host]' if url.endswith('.plugin') else 'IP-ASN,') not in text):
         raise ValueError('Unexpected DNS/ASN format: '+url)

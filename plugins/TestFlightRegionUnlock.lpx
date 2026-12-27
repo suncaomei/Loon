@@ -1,0 +1,14 @@
+#!name=TestFlight 安装地区
+#!desc=仅在 TestFlight 安装请求中将已有 storefrontId 改为美国。不会修改 Apple 账户地区或授予测试资格。
+#!author=Suncaomei
+#!tag=实用工具
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/TestFlight.png
+
+[Rule]
+DOMAIN,testflight.apple.com,PROXY
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/testflight\.apple\.com(?::443)?\/v\d+\/accounts\/[^?]+\/install(?:\?.*)?$/i then request.body.replace(/"storefrontId"\s*:\s*"\d{6}-\d{2},\d{2}"/, "\"storefrontId\":\"143441-19,29\"")
+
+[MitM]
+hostname = testflight.apple.com

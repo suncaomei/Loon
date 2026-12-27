@@ -1,0 +1,19 @@
+#!name=Safari 快捷搜索
+#!desc=Safari 默认引擎设为 DuckDuckGo。输入 bd、bdimg、gimg、b、wk、qm、gh 或 g 加空格和关键词。无前缀转到 Google。
+#!author=Suncaomei
+#!tag=实用工具
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/Safari.png
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&#]+&)*?q=bd(?:\+|%20)([^&#]+)(?:&[^#]*)?$/i as search then redirect(302, "https://www.baidu.com/s?wd=${search.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&#]+&)*?q=bdimg(?:\+|%20)([^&#]+)(?:&[^#]*)?$/i as search then redirect(302, "https://image.baidu.com/search/index?tn=baiduimage&word=${search.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&#]+&)*?q=gimg(?:\+|%20)([^&#]+)(?:&[^#]*)?$/i as search then redirect(302, "https://www.google.com/search?tbm=isch&q=${search.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&#]+&)*?q=b(?:\+|%20)([^&#]+)(?:&[^#]*)?$/i as search then redirect(302, "https://www.bing.com/search?q=${search.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&#]+&)*?q=wk(?:\+|%20)([^&#]+)(?:&[^#]*)?$/i as search then redirect(302, "https://zh.wikipedia.org/w/index.php?search=${search.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&#]+&)*?q=qm(?:\+|%20)([^&#]+)(?:&[^#]*)?$/i as search then redirect(302, "https://www.qimai.cn/search/index/country/cn/search/${search.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&#]+&)*?q=gh(?:\+|%20)([^&#]+)(?:&[^#]*)?$/i as search then redirect(302, "https://github.com/search?q=${search.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&#]+&)*?q=g(?:\+|%20)([^&#]+)(?:&[^#]*)?$/i as search then redirect(302, "https://www.google.com/search?q=${search.1}")
+request if ${url} ~= /^https:\/\/duckduckgo\.com\/\?(?:[^&#]+&)*?q=(?!(?:bd|bdimg|gimg|b|wk|qm|gh|g)(?:\+|%20))([^&#]+)(?:&[^#]*)?$/i as search then redirect(302, "https://www.google.com/search?q=${search.1}")
+
+[MitM]
+hostname = duckduckgo.com

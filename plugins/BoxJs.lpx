@@ -1,0 +1,15 @@
+#!name=BoxJS
+#!desc=管理兼容脚本的设置与数据。只接管 boxjs.com 和 boxjs.net 两个主机。
+#!author=Suncaomei
+#!tag=实用工具
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/Other_icon/120px/BoxJS.png
+#!openUrl=https://boxjs.com/
+
+[Rule]
+DOMAIN,cdn.jsdelivr.net,PROXY
+
+[Script]
+request if ${url} ~= /^https?:\/\/boxjs\.(?:com|net)\//i then script("https://raw.githubusercontent.com/chavyleung/scripts/66140b44be9cfbecabfa96e6a24c65d60b88c73a/box/chavy.boxjs.js") with tag="BoxJS", requires_body=true, timeout=120
+
+[MitM]
+hostname = boxjs.com, boxjs.net

@@ -48,3 +48,12 @@ DOMAIN,httpdns.n.netease.com,REJECT
 DOMAIN,httpdns-sdk.n.netease.com,REJECT
 DOMAIN,httpdns.yunxindns.com,REJECT
 DOMAIN,httpdns.zybang.com,REJECT
+
+# 以下为上游同步内容，个人规则请编辑 custom/ 下的同名文件。
+DOMAIN,httpdns.calorietech.com,REJECT
+DOMAIN,httpdns.ocloud.oppomobile.com,REJECT
+DOMAIN,httpdns.push.oppomobile.com,REJECT
+DOMAIN,httpdns.volcengineapi.com,REJECT
+DOMAIN,httpdns.yunxinfw.com,REJECT
+DOMAIN,lofter.httpdns.c.163.com,REJECT
+DOMAIN,yuyin-httpdns.gslb.yy.com,REJECT

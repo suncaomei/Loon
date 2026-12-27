@@ -1,1 +1,18 @@
-{}
+{
+  "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/plugin/DNS.plugin": {
+    "bytes": 17663,
+    "sha256": "df7489f2d334e2a8d6556ea46f91c4e6294b2c290b002f95bafe8b4027c2516b"
+  },
+  "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list": {
+    "bytes": 130484,
+    "sha256": "50f106604b9da0b0adc3f17f0d004dd129684ae95811ac29f13471332c8bcafa"
+  },
+  "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.Telegram.list": {
+    "bytes": 1020,
+    "sha256": "cac4fa2ce33125fca4f9fa529360582a0d9d5ffba3ba6bf3d9c9497e0b194d35"
+  },
+  "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/HTTPDNS.Block.list": {
+    "bytes": 2314,
+    "sha256": "1f22f942384e2f71ead423d3fbd02703734c17f93762975d74556ebcade89b86"
+  }
+}

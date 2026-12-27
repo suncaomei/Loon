@@ -24,6 +24,7 @@ jobs:
         run: |
           python3 tools/test_sync.py
           python3 tools/sync.py --write
+          python3 tools/validate_repo.py
           python3 tools/check_rules.py
           git diff --check -- rules plugins
       - name: 有变化时创建或更新审核请求

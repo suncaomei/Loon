@@ -1,0 +1,25 @@
+name: 校验 Loon 配置
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 检查敏感信息、策略引用、图标及个人规则
+        run: python3 tools/validate_repo.py
+      - name: 测试同步逻辑（模拟上游）
+        run: python3 tools/test_sync.py
+      - name: 校验分流、DNS 和应用插件
+        run: python3 tools/check_rules.py
+      - name: 确认检查没有修改受版本控制的文件
+        run: git diff --exit-code --quiet

@@ -1,0 +1,5 @@
+#!name=拦截测试
+#!desc=仅拒绝 www.example.com 的请求。测试完成后可停用。
+
+[Rule]
+DOMAIN,www.example.com,REJECT

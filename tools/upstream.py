@@ -18,20 +18,22 @@ MONITOR = load('monitor')
 SOURCES = {f'{folder}/{name}': [(item['url'], item['minimum']) for item in items]
            for folder in ('rules', 'plugins') for name, items in load(folder).items()}
 TARGETS = {url: path for path, sources in SOURCES.items() for url, _ in sources}
+KELEE = set(SETTINGS['kelee_hosts'])
 
 
 def allowed(url):
     u = urlparse(url)
     if u.scheme != 'https' or u.query or u.fragment:
         return False
-    return url.startswith(
+    return u.netloc in KELEE or url.startswith(
         'https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/')
 
 
 def download(url):
     if not allowed(url):
         raise ValueError('Unexpected source')
-    with urlopen(Request(url), timeout=35) as res:
+    headers = {'User-Agent': SETTINGS['user_agent']} if urlparse(url).hostname in KELEE else {}
+    with urlopen(Request(url, headers=headers), timeout=35) as res:
         if res.status != 200 or not allowed(res.url):
             raise ValueError(url)
         data = res.read(2_000_001)

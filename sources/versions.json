@@ -1,4 +1,20 @@
 {
+  "https://hub.kelee.one/plugins/BlockAdvertisers.lpx": {
+    "bytes": 17879,
+    "sha256": "4776093134c9aee79f3133475ce463718c7358d809ce8139130be2d189ef381d"
+  },
+  "https://hub.kelee.one/plugins/Block_HTTPDNS.lpx": {
+    "bytes": 14646,
+    "sha256": "121db1b6eba68c58f1af986f67a1f0fe4d2c473562cadfbc84f53351fc770747"
+  },
+  "https://kelee.one/Tool/Loon/Lsr/AI.lsr": {
+    "bytes": 9589,
+    "sha256": "90c2c5ccb950f885ef5e70c1f600fbd6db9e9764915b8285b4bac338ababf841"
+  },
+  "https://kelee.one/Tool/Loon/Lsr/TikTok.lsr": {
+    "bytes": 2497,
+    "sha256": "4ba8a07c56583897646c3dca55552b63b712f9520504f2ca33fc51cff958f4e2"
+  },
   "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/plugin/DNS.plugin": {
     "bytes": 17663,
     "sha256": "df7489f2d334e2a8d6556ea46f91c4e6294b2c290b002f95bafe8b4027c2516b"
@@ -14,5 +30,9 @@
   "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/HTTPDNS.Block.list": {
     "bytes": 2314,
     "sha256": "1f22f942384e2f71ead423d3fbd02703734c17f93762975d74556ebcade89b86"
+  },
+  "https://rule.kelee.one/Loon/Telegram.lsr": {
+    "bytes": 1231,
+    "sha256": "fe521ac909617b214aa4d6e199019407402eed44d2017db2a258b93307132f0d"
   }
 }

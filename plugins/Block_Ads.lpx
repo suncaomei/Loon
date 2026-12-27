@@ -26,3 +26,13 @@ DOMAIN,gdt.qq.com,REJECT
 DOMAIN,adsfile.qq.com,REJECT
 DOMAIN,cpro.baidu.com,REJECT
 DOMAIN,pos.baidu.com,REJECT
+
+# 以下为上游同步内容，个人规则请编辑 custom/ 下的同名文件。
+DOMAIN,ad-evods.tianya.tv,REJECT
+DOMAIN,ad.aggrxinc.com,REJECT
+DOMAIN,ad.shunchangzhixing.com,REJECT
+DOMAIN,adapi.izuiyou.com,REJECT
+DOMAIN,ads.cup.com.cn,REJECT
+DOMAIN,ads.privacy.qq.com,REJECT
+DOMAIN,adtrack.e.kuaishou.com,REJECT
+DOMAIN,adx.zuoyebang.com,REJECT

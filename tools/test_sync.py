@@ -22,6 +22,15 @@ class SyncTests(unittest.TestCase):
         self.assertNotIn("DOMAIN,www.tiktok.com", content)
         self.assertIn("DOMAIN,new.example.org", content)
 
+    def test_user_agent(self):
+        with patch("upstream.urlopen", side_effect=TimeoutError) as request:
+            for sources in sync.SOURCES.values():
+                for url, _ in sources:
+                    if url.split('/')[2] in upstream.KELEE:
+                        with self.assertRaises(TimeoutError):
+                            upstream.download(url)
+                        self.assertEqual(request.call_args.args[0].get_header("User-agent"), upstream.SETTINGS['user_agent'])
+
     def test_invalid_response(self):
         with self.assertRaises(ValueError):
             sync.generate(lambda url: "<html>Access denied</html>")

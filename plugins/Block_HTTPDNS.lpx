@@ -50,10 +50,21 @@ DOMAIN,httpdns.yunxindns.com,REJECT
 DOMAIN,httpdns.zybang.com,REJECT
 
 # 以下为上游同步内容，个人规则请编辑 custom/ 下的同名文件。
+DOMAIN,httpdns-browser.platform.dbankcloud.cn,REJECT
+DOMAIN,httpdns-v6.gslb.yy.com,REJECT
 DOMAIN,httpdns.calorietech.com,REJECT
+DOMAIN,httpdns.cctv.com,REJECT
+DOMAIN,httpdns.kwd.inkuai.com,REJECT
+DOMAIN,httpdns.n.shifen.com,REJECT
+DOMAIN,httpdns.ocloud.heytapmobi.com,REJECT
 DOMAIN,httpdns.ocloud.oppomobile.com,REJECT
+DOMAIN,httpdns.push.heytapmobi.com,REJECT
 DOMAIN,httpdns.push.oppomobile.com,REJECT
 DOMAIN,httpdns.volcengineapi.com,REJECT
 DOMAIN,httpdns.yunxinfw.com,REJECT
+DOMAIN,httpdns1.cc.cdnhwc5.com,REJECT
+DOMAIN,kuaishou.httpdns.pro,REJECT
 DOMAIN,lofter.httpdns.c.163.com,REJECT
+DOMAIN,union-httpdns.gslb.yy.com,REJECT
 DOMAIN,yuyin-httpdns.gslb.yy.com,REJECT
+DOMAIN,yyapp-httpdns.gslb.yy.com,REJECT

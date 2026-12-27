@@ -1,3 +1,9 @@
 {
+  "user_agent": "Loon/1037 CFNetwork/3896.300.71.2.4 Darwin/27.3.0",
+  "kelee_hosts": [
+    "kelee.one",
+    "rule.kelee.one",
+    "hub.kelee.one"
+  ],
   "max_drop_percent": 30
 }

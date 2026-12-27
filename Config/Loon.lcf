@@ -268,6 +268,7 @@ https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Global.lsr,policy=�
 https://raw.githubusercontent.com/suncaomei/Loon/main/rules/China.lsr,policy=DIRECT,tag=国内直连,enabled=true
 
 [Rewrite]
+# 应用重写由下方 Clean_* 插件分别管理。以下仅作语法参考，不参与匹配。
 # 使用命名捕获组将 HTTP URL 重定向到 HTTPS；redirect 支持 302 和 307。
 # request if ${url} ~= /^http:\/\/example\.com(\/.*)$/ as url_match then redirect(302, "https://example.com${url_match.1}")
 # 同时匹配 URL、请求方法并连续修改多个请求 Header。
@@ -280,6 +281,8 @@ https://raw.githubusercontent.com/suncaomei/Loon/main/rules/China.lsr,policy=DIR
 # response if ${url} ~= /^https:\/\/mock\.example\.com\// then response.body.mock("json", `{"code":0,"message":"ok"}`, 200) | response.header.set("Cache-Control", "no-store")
 
 [Host]
+# DNS_Enhanced 负责公共映射。这里只留给设备专用的主机或 SSID 例外。
+# 修改前检查插件与节点订阅中的同名 Host，避免解析结果与预期不一致。
 # 将域名映射到固定 IP。
 # fixed.example.com = 192.0.2.20
 # 将一个域名映射到多个固定 IP。列表用双引号包住，支持混合 IPv4 和 IPv6。
@@ -305,6 +308,8 @@ https://raw.githubusercontent.com/suncaomei/Loon/main/rules/China.lsr,policy=DIR
 # 203.0.113.10 = "192.0.2.21,192.0.2.22"
 
 [Script]
+# 主配置不运行独立脚本。Sub-Store 已包含请求脚本和定时任务，无需重复添加。
+# General 中的 resource-parser 用于解析订阅，独立于此处的脚本。
 # Request Script：条件支持 URL、Method、Header 和逻辑组合，第二个 script 参数会传入 $argument。
 # request if ${url} ~= /^https:\/\/api\.example\.com\// && ${request.method} == "POST" then script("request.js", "mode=preview") with tag="Request Example", timeout=20, requires_body=true
 # Response Script：必须包含 URL Guard，可继续匹配原始状态码和响应 Header。
@@ -317,48 +322,51 @@ https://raw.githubusercontent.com/suncaomei/Loon/main/rules/China.lsr,policy=DIR
 # generic then script("https://raw.githubusercontent.com/Loon0x00/LoonExampleConfig/master/Script/generic_example.js", `{"action":"locate"}`) with enable=false, tag="Geo Location", img_url="location.fill.viewfinder.system", timeout=30
 
 [Remote Script]
-# Script 订阅；远程文件中的每一行也应使用新的 Script 表达式语法。
-https://example.com/scripts.list,tag=ExampleScripts,enabled=false
+# 暂不订阅脚本列表。下例指向包含脚本表达式的清单，不能直接填入 JS 文件。
+# https://example.com/scripts.list,tag=ExampleScripts,enabled=false
 
 [Plugin]
-# 广告拦截默认开启。运营商 ASN 直连可能覆盖境外地址，默认关闭。
+# enabled 控制开关。需要固定当前插件版本时使用 pin=true。
+# policy 为插件中的 PROXY 指定出口，自有规则已写明 DIRECT 或 REJECT。
+# https://example.com/demo.lpx,policy=默认代理,tag=ExamplePlugin,pin=false,enabled=false
+
+# 基础解析与拦截，默认开启，无需 MitM。
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/DNS_Enhanced.lpx,enabled=true
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS.lpx,enabled=true
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads.lpx,enabled=true
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/ASN_CN.lpx,enabled=false
 
-# IP 拦截、统计拦截和独立应用净化均默认关闭，按需单独启用。
+# 可选网络规则。ASN 可能覆盖境外地址，固定 IP 可能被复用，统计拦截可能影响应用功能。
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/ASN_CN.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS_IP.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads_Enhanced.lpx,enabled=false
+
+# 应用净化，按主机拦截，无需 MitM。停用单个插件可排查误拦。
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_12306.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_QQ.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_JD.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Weibo.lpx,enabled=false
 
-# 下方应用插件需要 MitM。仅在核对解密范围后按需启用，不导入第三方脚本。
+# 应用净化，按 HTTPS 路径重写。需要 MitM，解密范围覆盖插件声明的整个主机。
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_WeChat.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Bilibili.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Amap.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Goofish.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Taobao.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_BaiduMap.lpx,enabled=false
+
+# 银行应用独立管理。邮储涉及登录主机，若出现证书或连接异常应停用。
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_PSBC.lpx,enabled=false
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_CITIC.lpx,enabled=false
 
-# Sub-Store 官方完整版，管理入口 https://sub.store
-# 支持订阅转换、合并、节点重命名、过滤、排序及定时同步。
+# 官方 Sub-Store 完整版。访问 https://sub.store 需要 MitM 和受信任的本机证书。
+# 请求脚本、同步定时任务及 sub.store 解密声明由上游插件提供。
 https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin,policy=兜底后备策略,enabled=true
 
-# 插件配置；policy 指定插件中 PROXY 的映射策略，pin=true 固定当前插件版本。
-https://raw.githubusercontent.com/Loon0x00/LoonExampleConfig/refs/heads/master/Plugin/NewPlugin/Plugin_Example2.lpx,policy=兜底后备策略,tag=ExamplePlugin,pin=false,enabled=false
-
 [MITM]
-# 主配置不指定解密域名，由启用的插件按需声明。前缀 - 表示排除域名。
-# hostname = *.example.com,-excluded.example.com
+# 留空表示主配置不追加域名。开启 MitM 后，已启用插件的解密声明仍会生效。
+# 只对必要的主机解密。前缀 - 表示排除域名，不使用全局通配符。
+# hostname = api.example.com,-private.example.com
 hostname =
-# 是否跳过上游服务器证书校验；建议保持 false。
+# 保留上游服务器证书校验。证书异常时先停用相关插件。
 skip-server-cert-verify = false
-# 可选：PKCS#12 证书的 Base64 内容，未配置时由 Loon 管理证书。
-# ca-p12 = <base64-p12>
-# 可选：上面 PKCS#12 证书的密码。
-# ca-passphrase = <p12-password>
+# 仅在设备端管理 CA 证书和私钥。不要将 ca-p12 或 ca-passphrase 写入仓库。

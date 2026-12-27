@@ -28,6 +28,52 @@ def check_private(files):
             raise ValueError('Unexpected node or subscription in public configuration')
 
 
+def check_extensions(config):
+    """Keep the shared template free of device-specific scripts and CA data."""
+    sections = re.findall(r'^\s*\[([^\]\n]+)\]\s*$', config.lower(), re.M)
+    reserved = {'rewrite', 'host', 'script', 'remote script'}
+    for name in reserved | {'plugin', 'mitm'}:
+        assert sections.count(name) == 1, name
+    groups = {line.split('=', 1)[0].strip() for sec, line in rows(config)
+              if sec == '[Proxy Group]'}
+    external = 'https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin'
+    plugins, mitm = set(), {}
+    decrypt = {'sub.store'}
+    for sec, line in rows(config):
+        name = sec.strip('[]').lower()
+        assert name not in reserved, f'Unexpected active entry in {sec}'
+        if name == 'mitm':
+            key, value = (x.strip() for x in line.split('=', 1))
+            assert key not in mitm, 'Duplicate MITM setting'
+            mitm[key] = value
+        if name != 'plugin':
+            continue
+        url, *args = (x.strip() for x in line.split(','))
+        opts = dict(x.split('=', 1) for x in args)
+        assert url not in plugins and len(args) == len(opts), 'Duplicate plugin or setting'
+        plugins.add(url)
+        assert opts.get('enabled') in ('true', 'false')
+        assert opts.get('pin', 'false') in ('true', 'false')
+        if 'policy' in opts:
+            assert opts['policy'] in groups | {'DIRECT', 'REJECT'}
+        if url == external:
+            assert 'policy' in opts
+            continue
+        assert url.startswith(BASE+'plugins/') and url.endswith('.lpx'), 'Review external plugin'
+        for part, entry in rows((ROOT/url[len(BASE):]).read_text(encoding='utf8')):
+            if part.lower() == '[mitm]':
+                key, hosts = entry.split('=', 1)
+                assert key.strip() == 'hostname'
+                for host in hosts.lower().split(','):
+                    host = host.strip()
+                    assert re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host), host
+                    assert host not in decrypt, f'Duplicate MitM host: {host}'
+                    decrypt.add(host)
+    assert external in plugins
+    assert mitm == {'hostname': '', 'skip-server-cert-verify': 'false'}, 'Check MITM defaults'
+    print(f'{len(plugins)} plugin entries, {len(decrypt)-1} local plugin MitM hosts checked')
+
+
 def check_config(files):
     items = list(rows(CONFIG.read_text(encoding='utf8')))
     targets = {'DIRECT', 'REJECT'}
@@ -94,6 +140,7 @@ def check_custom():
 if __name__ == '__main__':
     files = set(subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')) - {''}
     check_private(files)
+    check_extensions(CONFIG.read_text(encoding='utf8'))
     check_config(files)
     check_custom()
     check_examples()

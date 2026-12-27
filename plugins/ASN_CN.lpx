@@ -1,0 +1,29 @@
+#!name=国内运营商 ASN 直连补充
+#!desc=仅匹配部分运营商与教育网。ASN 可能覆盖境外地址，默认关闭。
+#!author=Suncaomei
+#!homepage=https://github.com/suncaomei/Loon
+#!icon=https://raw.githubusercontent.com/Orz-3/mini/0e2bab71d8dbe512db9b5e7a9000a5661dd0e327/Color/ASN.png
+
+[Rule]
+# 只匹配已有目标 IP，不主动发起域名解析。依赖主配置的 ipasn-url。
+# 电信
+IP-ASN,4134,DIRECT,no-resolve
+IP-ASN,4809,DIRECT,no-resolve
+
+# 联通
+IP-ASN,4837,DIRECT,no-resolve
+IP-ASN,9929,DIRECT,no-resolve
+IP-ASN,17621,DIRECT,no-resolve
+IP-ASN,17622,DIRECT,no-resolve
+IP-ASN,17623,DIRECT,no-resolve
+
+# 移动
+IP-ASN,9808,DIRECT,no-resolve
+IP-ASN,56040,DIRECT,no-resolve
+IP-ASN,56041,DIRECT,no-resolve
+IP-ASN,56046,DIRECT,no-resolve
+IP-ASN,56048,DIRECT,no-resolve
+
+# 教育网
+IP-ASN,4538,DIRECT,no-resolve
+IP-ASN,23910,DIRECT,no-resolve

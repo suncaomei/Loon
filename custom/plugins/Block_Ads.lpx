@@ -1,0 +1,28 @@
+#!name=广告域名拦截
+#!desc=拦截部分广告平台和投放端点。只使用域名规则，无需解密 HTTPS。
+#!author=Suncaomei
+#!homepage=https://github.com/suncaomei/Loon
+#!icon=https://raw.githubusercontent.com/Orz-3/mini/0e2bab71d8dbe512db9b5e7a9000a5661dd0e327/Color/Adblock.png
+
+[Rule]
+# 独立广告平台
+DOMAIN-SUFFIX,byteadverts.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN-SUFFIX,adukwai.com,REJECT
+DOMAIN-SUFFIX,supersonicads.com,REJECT
+DOMAIN-SUFFIX,yfanads.com,REJECT
+DOMAIN-SUFFIX,ad-scope.com.cn,REJECT
+DOMAIN-SUFFIX,inmobi.cn,REJECT
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googleadservices.com,REJECT
+
+# 综合服务只拦明确的广告主机
+DOMAIN,lf-ad-ies.bytecdn.cn,REJECT
+DOMAIN,adservice.google.com,REJECT
+DOMAIN,ads.youtube.com,REJECT
+DOMAIN,gdt.qq.com,REJECT
+DOMAIN,adsfile.qq.com,REJECT
+DOMAIN,cpro.baidu.com,REJECT
+DOMAIN,pos.baidu.com,REJECT

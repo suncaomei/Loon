@@ -1,0 +1,12 @@
+# 每行一个域名或 ASN，仅排除同名上游条目。
+cocacola.co.jp
+api.snapkit.com
+courses.snapsolve.com
+engagements.appsflyer.com
+roovza-launches.appsflyersdk.com
+capcut.com
+bytedance.com
+bytedance.net
+bytedapm.com
+pstatp.com
+musemuse.cn

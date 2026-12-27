@@ -1,8 +1,18 @@
 # 我的 Loon 规则与插件
 
+[主配置](Config/Loon.lcf) · [分流与插件说明](Docs/分流与插件.md) · [业务规则](rules/) · [插件](plugins/)
+
+[上游维护说明](Docs/自动更新.md) · [上游版本](sources/versions.json)
+
+[来源及许可](Docs/来源及许可.md) · [图标库](icon/) · [全部图标订阅](https://raw.githubusercontent.com/suncaomei/Loon/main/icon/icons.json)
+
+图标来自 [Orz-3/mini](https://github.com/Orz-3/mini)、[luestr/IconResource](https://github.com/luestr/IconResource)（[CC BY-NC-SA 4.0](icon/LICENSE)）和 [WHATSINStash](https://github.com/shindgewongxj/WHATSINStash)（后备策略）。[统一清单](icon/icons.json)按图片路径去重，同名图标以分类和尺寸区分。Orz-3 和后备图标使用上游链接，IconResource 图标保留原许可。
+
+个人主配置见 [Loon.lcf](Config/Loon.lcf)。导入后添加一个或多个节点订阅，名称自定。先阅读[原配置对比、策略说明与测试步骤](Docs/配置说明.md)。
+
 这里维护个人分流规则和插件。示例可以单独添加到现有 Loon 配置中，无需替换主配置或开启 MitM。
 
-## 第一次测试
+## 单独测试仓库中的示例规则
 
 1. 在 Sourcetree 中将 `main` 推送到 `origin`。下方订阅地址按当前 GitHub 仓库生成。先用无痕窗口打开链接，确认能直接看到文件正文。私有仓库可改用本地导入，请勿把访问令牌写入链接。
 2. 复制下表中「拒绝」的订阅链接，在 Loon 的远程规则中添加订阅，选择 `REJECT`，更新并启用。

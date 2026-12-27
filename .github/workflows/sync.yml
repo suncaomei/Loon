@@ -1,0 +1,50 @@
+name: 同步 Loon 规则
+on:
+  schedule:
+    - cron: '23 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: loon-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 下载、合并并检查
+        run: |
+          python3 tools/test_sync.py
+          python3 tools/sync.py --write
+          python3 tools/check_rules.py
+          git diff --check -- rules plugins
+      - name: 有变化时创建或更新审核请求
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: automation/loon-upstream
+        run: |
+          set -euo pipefail
+          git add -- rules/*.lsr plugins/*.lpx sources/versions.json
+          if git diff --cached --quiet; then
+            echo '资源没有变化'
+            exit 0
+          fi
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '同步 Loon 业务分流和拦截域名'
+          old=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+          git push --force-with-lease="refs/heads/$BRANCH:$old" origin "HEAD:refs/heads/$BRANCH"
+          existing=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq 'length')
+          if [ "$existing" = 0 ]; then
+            gh pr create --base main --head "$BRANCH" --title '同步 Loon 上游规则' \
+              --body '已通过本地规则检查。请复核域名和拦截范围。DNS 和国内 ASN 仅记录版本，按需人工采纳。'
+          fi

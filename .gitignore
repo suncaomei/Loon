@@ -9,5 +9,11 @@
 .env.*
 
 *.log
+__pycache__/
 .DS_Store
 Thumbs.db
+
+# 本地图标，公开清单引用原作者地址
+/icon/Alpha/
+/icon/Color/
+/icon/Other_icon/fallback.png

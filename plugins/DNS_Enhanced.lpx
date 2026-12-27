@@ -1,0 +1,43 @@
+#!name=DNS 分流
+#!desc=路由器管理域名使用系统解析，阿里与腾讯的指定服务使用各自的 DoH。
+#!author=Suncaomei
+#!homepage=https://github.com/suncaomei/Loon
+#!icon=https://raw.githubusercontent.com/Orz-3/mini/0e2bab71d8dbe512db9b5e7a9000a5661dd0e327/Color/WIFI.png
+
+[Host]
+# 仅将明确的管理入口交给当前网络，避免改写所有局域网域名。
+router.asus.com = server:system
+router.synology.com = server:system
+routerlogin.net = server:system
+orbilogin.com = server:system
+miwifi.com = server:system
+www.miwifi.com = server:system
+tplogin.cn = server:system
+tplinkwifi.net = server:system
+melogin.cn = server:system
+falogin.cn = server:system
+tendawifi.com = server:system
+mediarouter.home = server:system
+zte.home = server:system
+
+# 阿里服务。分别覆盖根域名和子域名。
+taobao.com = server:https://dns.alidns.com/dns-query
+*.taobao.com = server:https://dns.alidns.com/dns-query
+tmall.com = server:https://dns.alidns.com/dns-query
+*.tmall.com = server:https://dns.alidns.com/dns-query
+alicdn.com = server:https://dns.alidns.com/dns-query
+*.alicdn.com = server:https://dns.alidns.com/dns-query
+alipay.com = server:https://dns.alidns.com/dns-query
+*.alipay.com = server:https://dns.alidns.com/dns-query
+alipay.com.cn = server:https://dns.alidns.com/dns-query
+*.alipay.com.cn = server:https://dns.alidns.com/dns-query
+
+# 腾讯服务。分别覆盖根域名和子域名。
+qq.com = server:https://doh.pub/dns-query
+*.qq.com = server:https://doh.pub/dns-query
+tencent.com = server:https://doh.pub/dns-query
+*.tencent.com = server:https://doh.pub/dns-query
+qpic.cn = server:https://doh.pub/dns-query
+*.qpic.cn = server:https://doh.pub/dns-query
+weixin.com = server:https://doh.pub/dns-query
+*.weixin.com = server:https://doh.pub/dns-query

@@ -3,3 +3,10 @@
 *.plugin text eol=lf
 *.js text eol=lf
 *.md text eol=lf
+*.lcf text eol=lf
+*.lpx text eol=lf
+*.lsr text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf

@@ -23,5 +23,9 @@ jobs:
         run: python3 tools/check_rules.py
       - name: 离线模拟 Loon 节点检测
         run: node tools/test_node.js
+      - name: 检查 README、统计与更新日志
+        run: |
+          python3 tools/test_catalog.py
+          python3 tools/catalog.py
       - name: 确认检查没有修改受版本控制的文件
         run: git diff --exit-code --quiet

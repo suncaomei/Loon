@@ -1,50 +1,117 @@
-# 我的 Loon 规则与插件
+# Loon 个人配置与分流规则
 
-[主配置](Config/Loon.lcf) · [分流与插件说明](Docs/分流与插件.md) · [功能插件](Docs/功能插件.md) · [业务规则](rules/) · [插件](plugins/)
+[![配置校验](https://github.com/suncaomei/Loon/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/suncaomei/Loon/actions/workflows/validate.yml)
+[![上游同步](https://github.com/suncaomei/Loon/actions/workflows/sync.yml/badge.svg?branch=main)](https://github.com/suncaomei/Loon/actions/workflows/sync.yml)
+[更新日志](CHANGELOG.md) · [使用说明](Docs/配置说明.md) · [实机验收](Docs/实机验收.md)
 
-[上游维护说明](Docs/自动更新.md) · [上游版本](sources/versions.json) · [iPhone 实机验收清单](Docs/实机验收.md)
+按应用和地区选择出口，独立管理 DNS、广告拦截和工具插件。配置不含节点，需自行添加订阅。默认使用 IPv4。实机兼容性仍待验证。
 
-[来源及许可](Docs/来源及许可.md) · [图标库](icon/) · [全部图标订阅](https://raw.githubusercontent.com/suncaomei/Loon/main/icon/icons.json)
+## 快速开始
 
-图标来自 [Orz-3/mini](https://github.com/Orz-3/mini)、[luestr/IconResource](https://github.com/luestr/IconResource)（[CC BY-NC-SA 4.0](icon/LICENSE)）和 [WHATSINStash](https://github.com/shindgewongxj/WHATSINStash)（后备策略）。[统一清单](icon/icons.json)按图片路径去重，同名图标以分类和尺寸区分。Orz-3 和后备图标使用上游链接，IconResource 图标保留原许可。
+**[在 Loon 中导入主配置](https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2FConfig%2FLoon.lcf)** · [主配置原文](https://raw.githubusercontent.com/suncaomei/Loon/main/Config/Loon.lcf) · [导入图标集](https://www.nsloon.com/openloon/import?iconset=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Ficon%2Ficons.json) · [图标清单](https://raw.githubusercontent.com/suncaomei/Loon/main/icon/icons.json)
 
-个人主配置见 [Loon.lcf](Config/Loon.lcf)。导入后添加一个或多个节点订阅，名称自定。先阅读[原配置对比、策略说明与测试步骤](Docs/配置说明.md)。
+1. 保留正在使用的配置，在 iPhone Safari 中打开导入链接。若未唤起 Loon，复制原文地址，在 Loon 中添加远程配置。
+2. 在设备上添加节点订阅，名称自定。更新节点、规则、插件、GeoIP 和 ASN 数据库。
+3. 切换到规则模式，检查地区节点并测速。确认「默认代理」和「最终兜底」选择符合预期。已导入主配置时无需重复安装下方资源。
 
-这里维护个人分流规则和插件。示例可以单独添加到现有 Loon 配置中，无需替换主配置或开启 MitM。
+**解密提醒**　基础 DNS 分流和域名拦截无需 MitM。使用 Sub-Store 管理页面或 HTTPS 重写前，请核对解密主机。银行插件默认关闭。不要上传订阅、CA 私钥、证书密码或完整请求日志。
 
-## 单独测试仓库中的示例规则
+<!-- catalog:start -->
+## 资源概览
 
-1. 在 Sourcetree 中将 `main` 推送到 `origin`。下方订阅地址按当前 GitHub 仓库生成。先用无痕窗口打开链接，确认能直接看到文件正文。私有仓库可改用本地导入，请勿把访问令牌写入链接。
-2. 复制下表中「拒绝」的订阅链接，在 Loon 的远程规则中添加订阅，选择 `REJECT`，更新并启用。
-3. 切换到规则模式，访问 `https://example.net/`，在请求记录中查看是否命中这条拒绝规则。若命中了其他规则，检查规则顺序。测试结束后停用该订阅即可。
+| 规则集 | 生效规则 | 策略组 | 插件 | DNS 映射 | 图标 |
+| --- | ---: | ---: | --- | ---: | ---: |
+| 27 / 29 开启 | 707 | 17 | 23 个仓库插件 + 1 个外部插件，合计开启 4 个 | 59 | 2274 |
 
-## 分流规则
+统计依据为主配置的默认开关。生效规则只计已启用的远程规则集和仓库插件中的分流条目，不含 FINAL、重写、Host 或外部插件的内部规则。共跟踪 14 个上游文件。
 
-| 用途 | 仓库文件 | 订阅链接（复制链接地址） | 在 Loon 中选择的策略 |
-| --- | --- | --- | --- |
-| 直连 | [Direct.list](rules/Direct.list) | [直连](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Direct.list) | `DIRECT` |
-| 代理 | [Proxy.list](rules/Proxy.list) | [代理](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Proxy.list) | 自己已有的代理策略组 |
-| 拒绝 | [Reject.list](rules/Reject.list) | [拒绝](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Reject.list) | `REJECT` |
+<details>
+<summary>分流规则 · 按主配置顺序查看 29 个规则集</summary>
 
-每个文件一行写一条匹配条件，策略在订阅时指定。将示例域名换成自己的域名，省略协议和路径。
+单独导入后，在 Loon 中按表格选择策略。若缺少对应地区的节点，先改用可用策略。
 
-```text
-DOMAIN,api.example.com
-DOMAIN-SUFFIX,example.org
-```
+| 规则集 | 条数 | 策略 | 默认 | 订阅 |
+| --- | ---: | --- | --- | --- |
+| [局域网](rules/LAN.lsr) | 28 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FLAN.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/LAN.lsr) |
+| [人工智能](rules/AI.lsr) | 234 | 美国时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FAI.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/AI.lsr) |
+| [Telegram](rules/Telegram.lsr) | 31 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTelegram.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Telegram.lsr) |
+| [TikTok](rules/TikTok.lsr) | 62 | 新国时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTikTok.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/TikTok.lsr) |
+| [Apple推送](rules/ApplePush.lsr) | 1 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FApplePush.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/ApplePush.lsr) |
+| [游戏下载](rules/GameDownload.lsr) | 23 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGameDownload.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/GameDownload.lsr) |
+| [YouTube](rules/YouTube.lsr) | 13 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FYouTube.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/YouTube.lsr) |
+| [GitHub](rules/GitHub.lsr) | 11 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGitHub.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/GitHub.lsr) |
+| [微信](rules/WeChat.lsr) | 8 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FWeChat.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/WeChat.lsr) |
+| [哔哩哔哩](rules/Bilibili.lsr) | 9 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FBilibili.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Bilibili.lsr) |
+| [Netflix](rules/Netflix.lsr) | 9 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FNetflix.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Netflix.lsr) |
+| [Disney+](rules/DisneyPlus.lsr) | 5 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FDisneyPlus.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/DisneyPlus.lsr) |
+| [HBO与Max](rules/HBO.lsr) | 7 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FHBO.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/HBO.lsr) |
+| [巴哈姆特](rules/Bahamut.lsr) | 2 | 台湾时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FBahamut.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Bahamut.lsr) |
+| [MyTVSuper](rules/MyTVSuper.lsr) | 2 | 香港时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FMyTVSuper.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/MyTVSuper.lsr) |
+| [Steam](rules/Steam.lsr) | 9 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FSteam.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Steam.lsr) |
+| [Epic](rules/Epic.lsr) | 4 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FEpic.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Epic.lsr) |
+| [Xbox](rules/Xbox.lsr) | 5 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FXbox.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Xbox.lsr) |
+| [PlayStation](rules/PlayStation.lsr) | 4 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FPlayStation.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/PlayStation.lsr) |
+| [Meta](rules/Facebook.lsr) | 13 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FFacebook.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Facebook.lsr) |
+| [X与Twitter](rules/Twitter.lsr) | 6 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTwitter.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Twitter.lsr) |
+| [学术资源](rules/Scholar.lsr) | 11 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FScholar.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Scholar.lsr) |
+| [加密资产](rules/Crypto.lsr) | 8 | 默认代理 | 关 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FCrypto.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Crypto.lsr) |
+| [测速平台](rules/Speedtest.lsr) | 3 | 全球手动策略 | 关 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FSpeedtest.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Speedtest.lsr) |
+| [Google](rules/Google.lsr) | 20 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGoogle.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Google.lsr) |
+| [Apple](rules/Apple.lsr) | 12 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FApple.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Apple.lsr) |
+| [Microsoft](rules/Microsoft.lsr) | 20 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FMicrosoft.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Microsoft.lsr) |
+| [国际服务](rules/Global.lsr) | 26 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGlobal.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Global.lsr) |
+| [国内直连](rules/China.lsr) | 42 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FChina.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/China.lsr) |
 
-第一条只匹配 `api.example.com`。第二条匹配 `example.org` 及其所有子域名。尽量避免把同一域名放进多个列表。
+</details>
 
-## 插件
+<details>
+<summary>插件 · 查看 24 项的开关、解密要求和安装链接</summary>
 
-[拦截测试源码](plugins/RejectDemo.plugin) · [插件订阅链接](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/RejectDemo.plugin)
+单独安装时请核对 PROXY 映射。需要 MitM 的插件会解密其声明主机上的流量。
 
-复制插件订阅链接，在 Loon 的插件页面添加并启用。插件自带策略，示例只拦截 `www.example.com`。创建新插件时，复制该文件，修改文件名、名称、描述和 `[Rule]` 下的规则。后续需要脚本时，可在仓库根目录新建 `scripts/` 存放 JavaScript 文件。
+| 插件 | 默认 | MitM | PROXY 映射 | 安装 |
+| --- | --- | --- | --- | --- |
+| [DNS 分流](plugins/DNS_Enhanced.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FDNS_Enhanced.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/DNS_Enhanced.lpx) |
+| [HTTPDNS 精确拦截](plugins/Block_HTTPDNS.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBlock_HTTPDNS.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS.lpx) |
+| [广告域名拦截](plugins/Block_Ads.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBlock_Ads.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads.lpx) |
+| [国内运营商 ASN 直连补充](plugins/ASN_CN.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FASN_CN.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/ASN_CN.lpx) |
+| [HTTPDNS 指定 IP 拦截](plugins/Block_HTTPDNS_IP.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBlock_HTTPDNS_IP.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS_IP.lpx) |
+| [可选统计与追踪拦截](plugins/Block_Ads_Enhanced.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBlock_Ads_Enhanced.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads_Enhanced.lpx) |
+| [铁路 12306 广告主机](plugins/Clean_12306.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_12306.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_12306.lpx) |
+| [QQ 系广告投放补充](plugins/Clean_QQ.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_QQ.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_QQ.lpx) |
+| [京东广告投放](plugins/Clean_JD.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_JD.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_JD.lpx) |
+| [微博开屏广告](plugins/Clean_Weibo.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Weibo.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Weibo.lpx) |
+| [微信公众号广告](plugins/Clean_WeChat.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_WeChat.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_WeChat.lpx) |
+| [哔哩哔哩开屏广告](plugins/Clean_Bilibili.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Bilibili.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Bilibili.lpx) |
+| [高德地图开屏广告](plugins/Clean_Amap.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Amap.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Amap.lpx) |
+| [闲鱼开屏广告](plugins/Clean_Goofish.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Goofish.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Goofish.lpx) |
+| [淘宝广告接口](plugins/Clean_Taobao.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Taobao.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Taobao.lpx) |
+| [百度地图广告接口](plugins/Clean_BaiduMap.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_BaiduMap.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_BaiduMap.lpx) |
+| [邮储银行去广告](plugins/Clean_PSBC.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_PSBC.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_PSBC.lpx) |
+| [中信银行去广告](plugins/Clean_CITIC.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_CITIC.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_CITIC.lpx) |
+| [Safari 快捷搜索](plugins/QuickSearch.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FQuickSearch.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/QuickSearch.lpx) |
+| [Script-Hub](plugins/Script-Hub.lpx) | 关 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FScript-Hub.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Script-Hub.lpx) |
+| [BoxJS](plugins/BoxJs.lpx) | 关 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBoxJs.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/BoxJs.lpx) |
+| [节点检测工具](plugins/Node_detection_tool.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FNode_detection_tool.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Node_detection_tool.lpx) |
+| [TestFlight 安装地区](plugins/TestFlightRegionUnlock.lpx) | 关 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FTestFlightRegionUnlock.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/TestFlightRegionUnlock.lpx) |
+| Sub-Store 官方版 | 开 | 需要 | 兜底后备策略 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsub-store-org%2FSub-Store%2Fmaster%2Fconfig%2FLoon.plugin) · [原文](https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin) |
 
-## 日常更新
+</details>
+<!-- catalog:end -->
 
-修改文件后，在 Sourcetree 中检查差异、暂存、提交并推送，再到 Loon 更新对应订阅。保留文件路径即可沿用原链接。
+## 按需调整
 
-本机配置和订阅备份放在已忽略的 `private/` 目录。提交前检查规则、插件和脚本里是否含有私人域名、节点密码、Cookie 或令牌。
+| 我想做什么 | 从这里开始 |
+| --- | --- |
+| 调整 AI、流媒体、游戏平台或下载出口 | [分流策略与插件开关](Docs/分流与插件.md) |
+| 使用快捷搜索、Script-Hub、节点检测、BoxJS 或 TestFlight | [功能插件说明](Docs/功能插件.md) |
+| 排查 DNS、广告误拦或业务出口 | [iPhone 实机验收清单](Docs/实机验收.md) |
+| 添加个人规则、排除上游条目或更新统计 | [开发指南](Docs/开发指南.md) · [自动更新](Docs/自动更新.md) |
 
-参考 Loon 官方的[配置示例](https://nsloon.app/docs/Loon/config-example/)和[插件文档](https://nsloon.app/docs/Plugin/)。
+## 维护与来源
+
+北京时间每天 04:23 计划检查上游。有变化时生成 PR，人工审核合并后再更新设备上的远程资源。Script-Hub 和 BoxJS 的入口脚本固定到指定提交，监控到变化后需单独审核升级。
+
+[资源统计](Docs/stats.json) · [上游摘要](sources/versions.json) · [示例文件](examples/) · [Loon 官方文档](https://nsloon.app/docs/intro)
+
+感谢可莉、VirgilClyne、Sub-Store、Script-Hub、BoxJS 及图标作者。图标来自 [luestr/IconResource](https://github.com/luestr/IconResource)（[CC BY-NC-SA 4.0](icon/LICENSE)）、[Orz-3/mini](https://github.com/Orz-3/mini) 与 [WHATSINStash](https://github.com/shindgewongxj/WHATSINStash)。各资源的许可范围见[来源及许可](Docs/来源及许可.md)。

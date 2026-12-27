@@ -27,14 +27,17 @@ jobs:
           python3 tools/validate_repo.py
           python3 tools/check_rules.py
           node tools/test_node.js
-          git diff --check -- rules plugins
+          python3 tools/catalog.py --write
+          python3 tools/test_catalog.py
+          python3 tools/catalog.py
+          git diff --check -- rules plugins README.md CHANGELOG.md Docs/stats.json
       - name: 有变化时创建或更新审核请求
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: automation/loon-upstream
         run: |
           set -euo pipefail
-          git add -- rules/*.lsr plugins/*.lpx sources/versions.json
+          git add -- rules/*.lsr plugins/*.lpx sources/versions.json README.md CHANGELOG.md Docs/stats.json
           if git diff --cached --quiet; then
             echo '资源没有变化'
             exit 0

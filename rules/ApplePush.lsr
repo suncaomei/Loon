@@ -1,2 +1,9 @@
 # Apple推送 · Suncaomei
 DOMAIN-SUFFIX,push.apple.com
+
+# QuixoticHeart/rule-set · GPL-3.0 · 自动合并，个人内容请编辑 custom/ 同名文件
+IP-CIDR,17.188.128.0/18,no-resolve
+IP-CIDR,17.188.20.0/23,no-resolve
+IP-CIDR,17.249.0.0/16,no-resolve
+IP-CIDR,17.252.0.0/16,no-resolve
+IP-CIDR,17.57.144.0/22,no-resolve

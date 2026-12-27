@@ -5,3 +5,11 @@ DOMAIN-SUFFIX,twimg.com
 DOMAIN-SUFFIX,t.co
 DOMAIN-SUFFIX,twitteroauth.com
 DOMAIN-SUFFIX,twitterstat.us
+
+# QuixoticHeart/rule-set · GPL-3.0 · 自动合并，个人内容请编辑 custom/ 同名文件
+DOMAIN-SUFFIX,tweetdeck.com
+DOMAIN-SUFFIX,twitter.biz
+DOMAIN-SUFFIX,twitter.jp
+DOMAIN-SUFFIX,twittercommunity.com
+DOMAIN-SUFFIX,twitterflightschool.com
+DOMAIN-SUFFIX,twitterinc.com

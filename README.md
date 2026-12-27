@@ -2,7 +2,7 @@
 
 [![配置校验](https://github.com/suncaomei/Loon/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/suncaomei/Loon/actions/workflows/validate.yml)
 [![上游同步](https://github.com/suncaomei/Loon/actions/workflows/sync.yml/badge.svg?branch=main)](https://github.com/suncaomei/Loon/actions/workflows/sync.yml)
-[更新日志](CHANGELOG.md) · [使用说明](Docs/配置说明.md) · [实机验收](Docs/实机验收.md)
+[上游对照](Docs/QuixoticHeart.md) · [更新日志](CHANGELOG.md) · [使用说明](Docs/配置说明.md) · [实机验收](Docs/实机验收.md)
 
 按应用和地区选择出口，独立管理 DNS、广告拦截和工具插件。配置不含节点，需自行添加订阅。默认使用 IPv4。实机兼容性仍待验证。
 
@@ -21,9 +21,9 @@
 
 | 规则集 | 生效规则 | 策略组 | 插件 | DNS 映射 | 图标 |
 | --- | ---: | ---: | --- | ---: | ---: |
-| 27 / 29 开启 | 1547 | 17 | 24 个仓库插件 + 0 个外部插件，合计开启 24 个 | 59 | 2274 |
+| 27 / 29 开启 | 375426 | 17 | 24 个仓库插件 + 0 个外部插件，合计开启 24 个 | 59 | 2274 |
 
-统计依据为主配置的默认开关。生效规则只计已启用的远程规则集和仓库插件中的分流条目，不含 FINAL、重写、Host 或外部插件的内部规则。共跟踪 17 个上游文件。
+统计依据为主配置的默认开关。生效规则只计已启用的远程规则集和仓库插件中的分流条目，不含 FINAL、重写、Host 或外部插件的内部规则。共跟踪 72 个上游文件。
 
 <details>
 <summary>分流规则 · 按主配置顺序查看 29 个规则集</summary>
@@ -32,35 +32,35 @@
 
 | 规则集 | 条数 | 策略 | 默认 | 订阅 |
 | --- | ---: | --- | --- | --- |
-| [局域网](rules/LAN.lsr) | 28 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FLAN.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/LAN.lsr) |
-| [人工智能](rules/AI.lsr) | 476 | 美国时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FAI.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/AI.lsr) |
-| [Telegram](rules/Telegram.lsr) | 31 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTelegram.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Telegram.lsr) |
-| [TikTok](rules/TikTok.lsr) | 62 | 新国时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTikTok.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/TikTok.lsr) |
-| [Apple推送](rules/ApplePush.lsr) | 1 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FApplePush.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/ApplePush.lsr) |
-| [游戏下载](rules/GameDownload.lsr) | 23 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGameDownload.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/GameDownload.lsr) |
-| [YouTube](rules/YouTube.lsr) | 13 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FYouTube.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/YouTube.lsr) |
-| [GitHub](rules/GitHub.lsr) | 11 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGitHub.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/GitHub.lsr) |
+| [局域网](rules/LAN.lsr) | 148 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FLAN.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/LAN.lsr) |
+| [人工智能](rules/AI.lsr) | 501 | 美国时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FAI.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/AI.lsr) |
+| [Telegram](rules/Telegram.lsr) | 45 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTelegram.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Telegram.lsr) |
+| [TikTok](rules/TikTok.lsr) | 93 | 新国时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTikTok.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/TikTok.lsr) |
+| [Apple推送](rules/ApplePush.lsr) | 6 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FApplePush.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/ApplePush.lsr) |
+| [游戏下载](rules/GameDownload.lsr) | 6236 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGameDownload.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/GameDownload.lsr) |
+| [YouTube](rules/YouTube.lsr) | 174 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FYouTube.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/YouTube.lsr) |
+| [GitHub](rules/GitHub.lsr) | 47 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGitHub.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/GitHub.lsr) |
 | [微信](rules/WeChat.lsr) | 8 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FWeChat.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/WeChat.lsr) |
-| [哔哩哔哩](rules/Bilibili.lsr) | 9 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FBilibili.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Bilibili.lsr) |
-| [Netflix](rules/Netflix.lsr) | 9 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FNetflix.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Netflix.lsr) |
-| [Disney+](rules/DisneyPlus.lsr) | 5 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FDisneyPlus.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/DisneyPlus.lsr) |
-| [HBO与Max](rules/HBO.lsr) | 7 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FHBO.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/HBO.lsr) |
-| [巴哈姆特](rules/Bahamut.lsr) | 2 | 台湾时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FBahamut.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Bahamut.lsr) |
+| [哔哩哔哩](rules/Bilibili.lsr) | 40 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FBilibili.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Bilibili.lsr) |
+| [Netflix](rules/Netflix.lsr) | 61 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FNetflix.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Netflix.lsr) |
+| [Disney+](rules/DisneyPlus.lsr) | 222 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FDisneyPlus.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/DisneyPlus.lsr) |
+| [HBO与Max](rules/HBO.lsr) | 64 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FHBO.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/HBO.lsr) |
+| [巴哈姆特](rules/Bahamut.lsr) | 5 | 台湾时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FBahamut.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Bahamut.lsr) |
 | [MyTVSuper](rules/MyTVSuper.lsr) | 2 | 香港时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FMyTVSuper.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/MyTVSuper.lsr) |
-| [Steam](rules/Steam.lsr) | 9 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FSteam.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Steam.lsr) |
+| [Steam](rules/Steam.lsr) | 33 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FSteam.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Steam.lsr) |
 | [Epic](rules/Epic.lsr) | 4 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FEpic.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Epic.lsr) |
 | [Xbox](rules/Xbox.lsr) | 5 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FXbox.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Xbox.lsr) |
 | [PlayStation](rules/PlayStation.lsr) | 4 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FPlayStation.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/PlayStation.lsr) |
-| [Meta](rules/Facebook.lsr) | 13 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FFacebook.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Facebook.lsr) |
-| [X与Twitter](rules/Twitter.lsr) | 6 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTwitter.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Twitter.lsr) |
+| [Meta](rules/Facebook.lsr) | 173 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FFacebook.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Facebook.lsr) |
+| [X与Twitter](rules/Twitter.lsr) | 12 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTwitter.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Twitter.lsr) |
 | [学术资源](rules/Scholar.lsr) | 11 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FScholar.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Scholar.lsr) |
-| [加密资产](rules/Crypto.lsr) | 8 | 默认代理 | 关 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FCrypto.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Crypto.lsr) |
-| [测速平台](rules/Speedtest.lsr) | 3 | 全球手动策略 | 关 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FSpeedtest.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Speedtest.lsr) |
-| [Google](rules/Google.lsr) | 20 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGoogle.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Google.lsr) |
-| [Apple](rules/Apple.lsr) | 12 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FApple.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Apple.lsr) |
-| [Microsoft](rules/Microsoft.lsr) | 20 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FMicrosoft.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Microsoft.lsr) |
-| [国际服务](rules/Global.lsr) | 26 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGlobal.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Global.lsr) |
-| [国内直连](rules/China.lsr) | 42 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FChina.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/China.lsr) |
+| [加密资产](rules/Crypto.lsr) | 414 | 默认代理 | 关 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FCrypto.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Crypto.lsr) |
+| [测速平台](rules/Speedtest.lsr) | 9718 | 全球手动策略 | 关 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FSpeedtest.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Speedtest.lsr) |
+| [Google](rules/Google.lsr) | 3617 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGoogle.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Google.lsr) |
+| [Apple](rules/Apple.lsr) | 1352 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FApple.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Apple.lsr) |
+| [Microsoft](rules/Microsoft.lsr) | 443 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FMicrosoft.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Microsoft.lsr) |
+| [国际服务](rules/Global.lsr) | 22359 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FGlobal.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Global.lsr) |
+| [国内直连](rules/China.lsr) | 114229 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FChina.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/China.lsr) |
 
 </details>
 
@@ -114,4 +114,4 @@
 
 [资源统计](Docs/stats.json) · [上游摘要](sources/versions.json) · [示例文件](examples/) · [Loon 官方文档](https://nsloon.app/docs/intro)
 
-感谢 VPSDance、ACL4SSR、VirgilClyne、Sub-Store、Script-Hub、BoxJS 及图标作者。图标来自 [luestr/IconResource](https://github.com/luestr/IconResource)（[CC BY-NC-SA 4.0](icon/LICENSE)）、[Orz-3/mini](https://github.com/Orz-3/mini) 与 [WHATSINStash](https://github.com/shindgewongxj/WHATSINStash)。各资源的许可范围见[来源及许可](Docs/来源及许可.md)。
+感谢 QuixoticHeart、VPSDance、ACL4SSR、VirgilClyne、Sub-Store、Script-Hub、BoxJS 及图标作者。图标来自 [luestr/IconResource](https://github.com/luestr/IconResource)（[CC BY-NC-SA 4.0](icon/LICENSE)）、[Orz-3/mini](https://github.com/Orz-3/mini) 与 [WHATSINStash](https://github.com/shindgewongxj/WHATSINStash)。各资源的许可范围见[来源及许可](Docs/来源及许可.md)。

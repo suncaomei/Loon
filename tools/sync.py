@@ -1,5 +1,6 @@
 """Merge selected public Loon rule facts. Never execute upstream code."""
 import argparse
+import quixotic
 import re
 from pathlib import Path
 import json
@@ -38,7 +39,7 @@ def generate(fetch):
             raise ValueError(path)
         original = (ROOT/path).read_text(encoding="utf-8")
         manual = (ROOT/'custom'/path).read_text(encoding="utf-8")
-        previous = original.partition(MARK)[2]
+        previous = original.partition(quixotic.MARK)[0].partition(MARK)[2]
         exclusions = (ROOT/'custom/exclude'/f'{name}.txt').read_text(encoding='utf8')
         excluded = {s.strip().lower() for s in exclusions.splitlines()
                     if s.strip() and not s.lstrip().startswith('#')}
@@ -81,6 +82,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     records, texts = collect()
     updates = generate(texts.__getitem__)
+    with quixotic.download() as archive:
+        quixotic.merge(archive, updates, records)
     snapshots = render(MIRRORS, texts, BASE)
     updates.update(snapshots)
     for path, text in snapshots.items():

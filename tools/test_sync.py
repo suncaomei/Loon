@@ -46,10 +46,16 @@ class SyncTests(unittest.TestCase):
         self.assertNotIn("DOMAIN,www.openai.com", content)
         self.assertIn("DOMAIN,new.example.org", content)
 
-    def test_frozen(self):
-        self.assertEqual(set(sync.SOURCES), {"rules/AI.lsr", "plugins/Block_Ads.lpx", "plugins/Block_HTTPDNS.lpx"})
-        self.assertFalse(any("telegram" in url.lower() or "tiktok" in url.lower()
-                             for url in set(upstream.TARGETS) | set(upstream.MONITOR.values())))
+    def test_quixotic(self):
+        import quixotic as q
+        self.assertEqual(len(q.URLS), 55)
+        self.assertEqual(q.destination("telegram", "t.me"), "Telegram")
+        self.assertEqual(q.destination("tiktok", "tiktok.com"), "TikTok")
+        self.assertEqual(q.destination("games", "store.steampowered.com"), "Steam")
+        self.assertEqual(q.destination("socialmedia", "instagram.com"), "Facebook")
+        self.assertEqual(list(q.parents("a.b.test")), ["b.test", "test"])
+        with self.assertRaises(ValueError):
+            q.merge(unittest.mock.Mock(infolist=lambda: []), {}, {})
 
     def test_invalid_response(self):
         with self.assertRaises(ValueError):

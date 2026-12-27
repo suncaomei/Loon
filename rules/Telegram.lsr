@@ -22,7 +22,7 @@ IP-ASN,62014,no-resolve
 IP-ASN,62041,no-resolve
 IP-ASN,211157,no-resolve
 
-# 历史快照，现由本文件直接维护。
+# 原有补充规则
 DOMAIN,api.imem.app
 DOMAIN,api.swiftgram.app
 DOMAIN-SUFFIX,contest.com
@@ -32,3 +32,19 @@ DOMAIN-SUFFIX,telega.one
 DOMAIN-SUFFIX,telegram.space
 DOMAIN-SUFFIX,tx.me
 DOMAIN-SUFFIX,usercontent.dev
+
+# QuixoticHeart/rule-set · GPL-3.0 · 自动合并，个人内容请编辑 custom/ 同名文件
+DOMAIN,api.iturrit.com
+DOMAIN-SUFFIX,fragment.com
+DOMAIN-SUFFIX,nicegram.app
+DOMAIN-SUFFIX,tgstat.com
+DOMAIN-SUFFIX,ton.org
+DOMAIN-SUFFIX,toncenter.com
+IP-CIDR,185.76.151.0/24,no-resolve
+IP-CIDR,5.28.192.0/18,no-resolve
+IP-CIDR,91.105.192.0/23,no-resolve
+IP-CIDR,91.108.16.0/21,no-resolve
+IP-CIDR,91.108.4.0/22,no-resolve
+IP-CIDR,91.108.56.0/22,no-resolve
+IP-CIDR,91.108.8.0/21,no-resolve
+IP-CIDR,95.161.64.0/20,no-resolve

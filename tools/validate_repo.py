@@ -8,6 +8,7 @@ from urllib.parse import unquote
 from mirrors import HOSTS, PARSER, digest, validate_plugin
 from check_rules import BASE, CONFIG, ROOT, rows
 from sync import MARK, SOURCES
+import quixotic
 from upstream import MIRRORS, MONITOR, TARGETS, allowed
 
 
@@ -123,7 +124,7 @@ def check_custom():
     tracked = set(MIRRORS.values()) | set(TARGETS) | set(MONITOR.values())
     assert all(map(allowed, tracked))
     versions = json.loads((ROOT/'sources/versions.json').read_text(encoding='utf8'))
-    assert set(versions) == tracked, 'Source and version lists differ'
+    assert set(versions) == tracked | quixotic.URLS, 'Source and version lists differ'
     used = {PARSER}
     for path, url in MIRRORS.items():
         text = (ROOT/path).read_text(encoding='utf8')
@@ -131,6 +132,18 @@ def check_custom():
         if path.endswith('.lpx'):
             used.update(validate_plugin(Path(path).stem, text, BASE))
     assert used == {p for p in MIRRORS if p.endswith('.js')}
+    report = (ROOT/'Docs/QuixoticHeart.csv').read_text(encoding='utf8').splitlines()
+    header = report[0].split(',')[1:]
+    assert len(header) == 29 and set(header) == {p.stem for p in (ROOT/'rules').glob('*.lsr')}
+    assert len(report) == 56 and {r.split(',')[0] for r in report[1:]} == set(quixotic.ROUTES)
+    assert all(len(r.split(',')) == 30 for r in report)
+    for name in header:
+        rel = f'rules/{name}.lsr'
+        if rel in SOURCES:
+            continue
+        custom = (ROOT/'custom'/rel).read_text(encoding='utf8').rstrip()
+        active = (ROOT/rel).read_text(encoding='utf8').partition(quixotic.MARK)[0].rstrip()
+        assert active == custom.removesuffix('GEOIP,CN').rstrip() or active == custom, rel
     for path in SOURCES:
         manual = (ROOT/'custom'/path).read_text(encoding='utf8').rstrip()
         result = (ROOT/path).read_text(encoding='utf8')
@@ -140,7 +153,7 @@ def check_custom():
         excluded = {line.lower() for _, line in rows(exclude_file.read_text(encoding='utf8'))}
         for _, rule in rows(tail):
             assert rule.split(',')[1].lower() not in excluded, f'Excluded entry in {path}'
-    print(f'{len(SOURCES)} personal sections and exclusion lists checked')
+    print('55 x 29 upstream comparison and personal sections checked')
 
 
 if __name__ == '__main__':

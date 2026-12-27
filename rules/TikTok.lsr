@@ -23,7 +23,7 @@ DOMAIN-SUFFIX,ttoverseaus.net
 DOMAIN-SUFFIX,ttwstatic.com
 DOMAIN-SUFFIX,tik-tokapi.com
 
-# 历史快照，现由本文件直接维护。
+# 原有补充规则
 DOMAIN,lf16-campaign.ttlstatic.com
 DOMAIN,lf16-csp.oecstatic.com
 DOMAIN,lf16-pkgcdn.pitaya-clientai.com
@@ -63,3 +63,36 @@ DOMAIN-SUFFIX,ttapis.com
 DOMAIN-SUFFIX,ttdns2.com
 DOMAIN-SUFFIX,ttoversea.net
 DOMAIN-SUFFIX,tzvbfs.com
+
+# QuixoticHeart/rule-set · GPL-3.0 · 自动合并，个人内容请编辑 custom/ 同名文件
+DOMAIN,roovza.inapps.appsflyersdk.com
+DOMAIN,roovza.launches.appsflyersdk.com
+DOMAIN,roovza.skadsdk.appsflyersdk.com
+DOMAIN-SUFFIX,musically.ly
+DOMAIN-SUFFIX,p16-tiktokcdn-com.akamaized.net
+DOMAIN-SUFFIX,p16.hypstarcdn.com
+DOMAIN-SUFFIX,tiktok-minis.com
+DOMAIN-SUFFIX,tiktok-row.net
+DOMAIN-SUFFIX,tiktok.org
+DOMAIN-SUFFIX,tiktokcdn-com.akamaized.net
+DOMAIN-SUFFIX,tiktokcdn-us.com.atomile.com
+DOMAIN-SUFFIX,tiktokcdn-us.com.c.worldfcdn2.com
+DOMAIN-SUFFIX,tiktokcdn-us.com.edgesuite.net
+DOMAIN-SUFFIX,tiktokcdn.com.akamaized.net
+DOMAIN-SUFFIX,tiktokcdn.com.atomile.com
+DOMAIN-SUFFIX,tiktokcdn.com.c.worldfcdn.com
+DOMAIN-SUFFIX,tiktokcdn.com.edgesuite.net
+DOMAIN-SUFFIX,tiktokcdn.com.qlivecdn.com
+DOMAIN-SUFFIX,tiktokcdn.com.rocket-cdn.com
+DOMAIN-SUFFIX,tiktokeu-cdn.com
+DOMAIN-SUFFIX,tiktokminis.us
+DOMAIN-SUFFIX,tiktokrow-cdn.com
+DOMAIN-SUFFIX,tiktokv.com.c.worldfcdn.com
+DOMAIN-SUFFIX,tiktokv.com.c.worldfcdn2.com
+DOMAIN-SUFFIX,tiktokv.com.edgekey.net
+DOMAIN-SUFFIX,tiktokv.com.edgesuite.net
+DOMAIN-SUFFIX,tiktokvapp.com
+DOMAIN-SUFFIX,tiktokw.eu
+DOMAIN-SUFFIX,ttcdn-us.com
+DOMAIN-SUFFIX,ttlivecdn.com.c.worldfcdn.com
+DOMAIN-SUFFIX,v16-tiktokcdn-com.akamaized.net

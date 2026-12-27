@@ -8,6 +8,13 @@
 
 <!-- updates -->
 
+<!-- inventory d8d67b2a50c37e25382801ac971ee48d8974c94651286a0d9019c14bf0672b86 -->
+### 2026-12-28 · 资源变更
+
+- 仓库文件：更新 plugins/Block_Ads.lpx、更新 plugins/Block_HTTPDNS.lpx、更新 rules/AI.lsr、更新 rules/Apple.lsr、更新 rules/ApplePush.lsr、更新 rules/Bahamut.lsr、更新 rules/Bilibili.lsr、更新 rules/China.lsr、更新 rules/Crypto.lsr、更新 rules/DisneyPlus.lsr、更新 rules/Facebook.lsr、更新 rules/GameDownload.lsr、更新 rules/GitHub.lsr、更新 rules/Global.lsr、更新 rules/Google.lsr、更新 rules/HBO.lsr、更新 rules/LAN.lsr、更新 rules/Microsoft.lsr、更新 rules/Netflix.lsr、更新 rules/Speedtest.lsr、更新 rules/Steam.lsr、更新 rules/Telegram.lsr、更新 rules/TikTok.lsr、更新 rules/Twitter.lsr、更新 rules/YouTube.lsr。
+- 上游文件：新增 abema.list、新增 adrules.list、新增 ai.list、新增 apns.list、新增 apple-cn.list、新增 apple-proxy.list、新增 apple-tv.list、新增 apple.list、新增 bahamut.list、新增 bilibili.list、新增 cdn.list、新增 cloudflare.list、新增 cn.list、新增 cncidr-resolve.list、新增 cncidr.list、新增 crypto.list、新增 dazn.list、新增 disney.list、新增 dmca.list、新增 dmm.list、新增 douyin.list、新增 ecommerce.list、新增 finance.list、新增 forum.list、新增 games-cn.list、新增 games.list、新增 gfw.list、新增 gits.list、新增 google.list、新增 googlefcm.list、新增 hbo.list、新增 httpdns.list、新增 hulu.list、新增 iplocation-direct.list、新增 iplocation-proxy.list、新增 microsoft-cn.list、新增 microsoft.list、新增 mytvsuper.list、新增 netflix.list、新增 niconico.list、新增 onedrive.list、新增 paypal.list、新增 primevideo.list、新增 private.list、新增 proxy.list、新增 socialmedia-cn.list、新增 socialmedia.list、新增 speedtest.list、新增 spotify.list、新增 talkatone.list、新增 telegram.list、新增 tiktok.list、新增 tld-proxy.list、新增 twitch.list、新增 youtube.list。
+- 启用规则 1547 → 375426。
+
 <!-- inventory b695440c5ae395d62e83c646c8104b8b961c785cafc08182cab71afd84781a25 -->
 ### 2026-12-28 · 资源变更
 

@@ -114,7 +114,7 @@ def main(overrides=None, preview_enabled=True):
             assert line[2:] == hosts[key[2:]], key
         elif not line.endswith('server:system'):
             assert '*.'+key in hosts, key
-    inline, domains = [], []
+    inline, domains, suffixes = [], {}, set()
     for _, rule, policy, enabled in sorted(ordered, key=lambda x:x[0]):
         kind, value = validate(rule)
         assert (kind,value) not in seen, rule
@@ -122,9 +122,11 @@ def main(overrides=None, preview_enabled=True):
         if not enabled:
             continue
         if kind.startswith('DOMAIN'):
-            for k, suffix, _ in domains:
-                assert not (k=='DOMAIN-SUFFIX' and (value==suffix or value.endswith('.'+suffix))), rule
-            domains.append((kind,value,policy))
+            parts = value.split('.')
+            assert not any('.'.join(parts[i:]) in suffixes for i in range(len(parts))), rule
+            if kind == 'DOMAIN-SUFFIX':
+                suffixes.add(value)
+            domains[value] = policy
         inline.append(','.join([kind,value,policy]+rule.split(',')[2:]))
     assert inline[-1]=='GEOIP,CN,DIRECT'
     tests = {
@@ -156,7 +158,12 @@ def main(overrides=None, preview_enabled=True):
         if not key.startswith('*.'):
             tests[key] = 'DIRECT'
     for domain, expected in tests.items():
-        actual = next((p for k,v,p in domains if domain==v or (k=='DOMAIN-SUFFIX' and domain.endswith('.'+v))),None)
+        parts = domain.split('.')
+        actual = domains.get(domain)
+        for i in range(1, len(parts)):
+            parent = '.'.join(parts[i:])
+            if actual is None and parent in suffixes:
+                actual = domains[parent]
         assert actual == expected, (domain,actual,expected)
 
     for address, expected in [('192.168.1.1','DIRECT'), ('149.154.160.1','默认代理')]:

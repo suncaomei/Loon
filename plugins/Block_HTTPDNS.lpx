@@ -61,3 +61,7 @@ DOMAIN,httpdns.volcengineapi.com,REJECT
 DOMAIN,httpdns.yunxinfw.com,REJECT
 DOMAIN,lofter.httpdns.c.163.com,REJECT
 DOMAIN,yuyin-httpdns.gslb.yy.com,REJECT
+
+# QuixoticHeart/rule-set · GPL-3.0 · 自动合并，个人内容请编辑 custom/ 同名文件
+DOMAIN-SUFFIX,httpdns.gslb.yy.com,REJECT
+DOMAIN-SUFFIX,httpdns.pro,REJECT

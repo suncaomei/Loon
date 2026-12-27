@@ -21,3 +21,14 @@ IP-ASN,59930,no-resolve
 IP-ASN,62014,no-resolve
 IP-ASN,62041,no-resolve
 IP-ASN,211157,no-resolve
+
+# 原有补充规则
+DOMAIN,api.imem.app
+DOMAIN,api.swiftgram.app
+DOMAIN-SUFFIX,contest.com
+DOMAIN-SUFFIX,mbrx.app
+DOMAIN-SUFFIX,stel.com
+DOMAIN-SUFFIX,telega.one
+DOMAIN-SUFFIX,telegram.space
+DOMAIN-SUFFIX,tx.me
+DOMAIN-SUFFIX,usercontent.dev

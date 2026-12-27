@@ -31,14 +31,14 @@ jobs:
           for file in scripts/vendor/*.js; do node --check "$file"; done
           python3 tools/test_catalog.py
           python3 tools/catalog.py
-          git diff --check -- rules plugins README.md CHANGELOG.md Docs/stats.json
+          git diff --check -- rules plugins README.md CHANGELOG.md Docs/stats.json Docs/QuixoticHeart.md Docs/QuixoticHeart.csv
       - name: 有变化时创建或更新审核请求
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: automation/loon-upstream
         run: |
           set -euo pipefail
-          git add -- rules/*.lsr plugins/*.lpx scripts/vendor/*.js sources/versions.json README.md CHANGELOG.md Docs/stats.json
+          git add -- rules/*.lsr plugins/*.lpx scripts/vendor/*.js sources/versions.json README.md CHANGELOG.md Docs/stats.json Docs/QuixoticHeart.md Docs/QuixoticHeart.csv
           if git diff --cached --quiet; then
             echo '资源没有变化'
             exit 0

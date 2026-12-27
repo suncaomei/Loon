@@ -1,5 +1,5 @@
 #!name=中信银行去广告
-#!desc=针对中信银行 12.2.0 的开屏图片，已有广告缓存可能需要清除。默认关闭。
+#!desc=针对中信银行 12.2.0 的开屏图片，已有广告缓存可能需要清除。
 #!author=Suncaomei
 #!tag=去广告
 #!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/Other_icon/120px/Bank.png

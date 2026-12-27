@@ -46,7 +46,7 @@ class CatalogueTests(unittest.TestCase):
                 self.assertEqual(kind, {'.lcf':'sub','.json':'iconset','.lpx':'plugin','.lsr':'rules'}[path.suffix])
             else:
                 self.assertEqual(kind, 'plugin')
-                self.assertTrue(url.endswith('/Sub-Store/master/config/Loon.plugin'))
+                self.assertIn(url, catalog.EXTERNAL)
 
     def test_local_document_links(self):
         for page in [catalog.ROOT/'README.md', catalog.ROOT/'CHANGELOG.md',

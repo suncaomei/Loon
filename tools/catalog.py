@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import quote, urlsplit
 
+from check_features import EXTERNAL
 from check_rules import BASE, ROOT, rows
 
 STATS = 'Docs/stats.json'
@@ -77,9 +78,8 @@ def inventory():
                 if enabled and sec == '[Host]':
                     counts['active_hosts'] += 1
         else:
-            assert url.endswith('/Sub-Store/master/config/Loon.plugin')
             counts['external_plugins'] += 1
-            name, mitm = 'Sub-Store 官方版', True
+            name, mitm = EXTERNAL[url] + ' 官方版', True
         plugins.append(f"| {name} | {state} | {'需要' if mitm else '无需'} | {opts.get('policy','—')} | {links(url,'plugin')} |")
     counts['mitm_hosts'] = len(hosts)
     versions = json.loads(read('sources/versions.json'))

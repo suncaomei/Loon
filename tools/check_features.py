@@ -1,25 +1,25 @@
-"""Check opt-in tools offline. Parse their matching expressions without loading remote JS."""
+"""Check local tools offline. Parse their matching expressions without loading remote JS."""
 import json
 import re
 from pathlib import Path
 
 FEATURES = {
     'QuickSearch': ('duckduckgo.com',),
-    'Script-Hub': ('script.hub',),
-    'BoxJs': ('boxjs.com', 'boxjs.net'),
     'TestFlightRegionUnlock': ('testflight.apple.com',),
     'Node_detection_tool': (),
 }
-PROXY = {'Script-Hub': 'scripthub.vercel.app', 'BoxJs': 'cdn.jsdelivr.net',
-         'TestFlightRegionUnlock': 'testflight.apple.com'}
+PROXY = {'TestFlightRegionUnlock': 'testflight.apple.com'}
 RAW = 'https://raw.githubusercontent.com/'
-HUB = RAW + 'Script-Hub-Org/Script-Hub/a9c513f46a40df5a4e08351d150dbabb73d037a5/'
-BOX = RAW + 'chavyleung/scripts/66140b44be9cfbecabfa96e6a24c65d60b88c73a/box/chavy.boxjs.js'
+EXTERNAL = {
+    'https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.loon.plugin': 'Script-Hub',
+    'https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin': 'BoxJS',
+    RAW + 'sub-store-org/Sub-Store/master/config/Loon.plugin': 'Sub-Store',
+}
 NODE = RAW + 'suncaomei/Loon/main/scripts/node.js'
 
 
 def check_feature(name, entries, opts):
-    assert opts['enabled'] == 'false', name
+    assert opts['enabled'] == 'true', name
     sections = {}
     for section, line in entries:
         sections.setdefault(section, []).append(line)
@@ -75,18 +75,3 @@ def check_feature(name, entries, opts):
             if 'storefrontId' in data:
                 data['storefrontId'] = '143441-19,29'
             assert json.loads(re.sub(body[1], json.loads(body[2]), original)) == data
-    else:
-        if name == 'BoxJs':
-            fixtures = {'https://boxjs.com/': BOX, 'https://boxjs.net/api': BOX}
-            assert len(lines) == 1 and not actions('https://sub.boxjs.com/')
-        else:
-            root = 'http://script.hub/'
-            source = '_start_/https://example.org/demo/_end_/demo.txt?type='
-            fixtures = {root: HUB+'script-hub.js', root+'edit/': HUB+'script-hub.js',
-                        root+'file/'+source+'rule-set': HUB+'rule-parser.js',
-                        root+'file/'+source+'loon-plugin&target=surge-module': HUB+'Rewrite-Parser.js',
-                        root+'convert/'+source+'qx-script': HUB+'script-converter.js'}
-            assert len(lines) == 4
-        for url, script in fixtures.items():
-            action, = actions(url)
-            assert action.startswith('script("'+script+'") with tag="'), url

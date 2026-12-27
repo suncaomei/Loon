@@ -1,5 +1,5 @@
 #!name=邮储银行去广告
-#!desc=拦截邮储银行开屏及共用该接口的弹窗广告。涉及登录主机解密，默认关闭。
+#!desc=拦截邮储银行开屏及共用该接口的弹窗广告。涉及登录主机解密。
 #!author=Suncaomei
 #!tag=去广告
 #!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/Other_icon/120px/Bank.png

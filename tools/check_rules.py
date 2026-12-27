@@ -45,7 +45,7 @@ def main(overrides=None, preview_enabled=True):
     ordered = []
     hosts = {}
     app_checks = set()
-    optional = {}
+    restricted = {}
     seen = set()
     for section, line in rows(config):
         if not line.startswith(BASE):
@@ -66,9 +66,9 @@ def main(overrides=None, preview_enabled=True):
                 check_feature(name, entries, opt)
                 continue
             if name.startswith('Clean_') or name in ('Block_HTTPDNS_IP', 'Block_Ads_Enhanced', 'ASN_CN'):
-                assert not enabled, path
+                assert enabled, path
             if any(part in ('[MitM]', '[Rewrite]') for part, _ in entries):
-                assert not enabled and name.startswith('Clean_')
+                assert enabled and name.startswith('Clean_')
                 check_app(name[6:], entries)
                 app_checks.add(name[6:])
                 continue
@@ -83,8 +83,8 @@ def main(overrides=None, preview_enabled=True):
                 assert part == '[Rule]', part
                 kind, value, policy, *rest = rule.split(',')
                 assert policy in ('DIRECT','REJECT')
-                if not enabled:
-                    optional.setdefault(name, []).append((kind, value, policy))
+                if name.startswith('Clean_') or name in ('Block_HTTPDNS_IP', 'Block_Ads_Enhanced', 'ASN_CN'):
+                    restricted.setdefault(name, []).append((kind, value, policy))
                 ordered.append((0, ','.join([kind,value,*rest]), policy, enabled))
         else:
             assert section == '[Remote Rule]' and opt['policy'] in groups | {'DIRECT','REJECT'}
@@ -93,7 +93,7 @@ def main(overrides=None, preview_enabled=True):
     assert paths == {p.relative_to(ROOT).as_posix() for pattern in ('rules/*.lsr','plugins/*.lpx') for p in ROOT.glob(pattern)}
     assert app_checks == set(CASES)
     assert all('plugins/'+name+'.lpx' in paths for name in FEATURES)
-    for name, entries in optional.items():
+    for name, entries in restricted.items():
         for kind, value, action in entries:
             if name == 'ASN_CN':
                 assert kind == 'IP-ASN' and action == 'DIRECT'
@@ -138,8 +138,8 @@ def main(overrides=None, preview_enabled=True):
         'developer.amd.com.cn':'DIRECT','host.livekit.cloud':None,'isnssdk.com':None,
         'dns.jd.com':'REJECT','pay.jd.com':'DIRECT','login-service.mobile-bank.psbc.com':'DIRECT',
         'mobile.12306.cn':'DIRECT','mp.weixin.qq.com':'DIRECT','login.taobao.com':'DIRECT',
-        'mobads.baidu.com':'REJECT','www.baidu.com':'DIRECT','dsp-x.jd.com':'DIRECT',
-        'stat.y.qq.com':'DIRECT','www.github.com':'默认代理','chatgpt.com':'美国时延优选',
+        'mobads.baidu.com':'REJECT','www.baidu.com':'DIRECT','dsp-x.jd.com':'REJECT',
+        'stat.y.qq.com':'REJECT','www.github.com':'默认代理','chatgpt.com':'美国时延优选',
         'store.steampowered.com':'默认代理','cdn.steamcontent.com':'DIRECT',
         'www.netflix.com':'默认代理','www.disneyplus.com':'默认代理','max.com':'默认代理',
         'www.mytvsuper.com':'香港时延优选','www.gamer.com.tw':'台湾时延优选',

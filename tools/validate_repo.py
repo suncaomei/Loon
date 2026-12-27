@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 from urllib.parse import unquote
 
+from check_features import EXTERNAL
 from check_rules import BASE, CONFIG, ROOT, rows
 from sync import MARK, SOURCES
 from upstream import MONITOR, TARGETS, allowed
@@ -36,7 +37,6 @@ def check_extensions(config):
         assert sections.count(name) == 1, name
     groups = {line.split('=', 1)[0].strip() for sec, line in rows(config)
               if sec == '[Proxy Group]'}
-    external = 'https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin'
     plugins, mitm = set(), {}
     decrypt = {'sub.store'}
     for sec, line in rows(config):
@@ -52,11 +52,11 @@ def check_extensions(config):
         opts = dict(x.split('=', 1) for x in args)
         assert url not in plugins and len(args) == len(opts), 'Duplicate plugin or setting'
         plugins.add(url)
-        assert opts.get('enabled') in ('true', 'false')
+        assert opts.get('enabled') == 'true'
         assert opts.get('pin', 'false') in ('true', 'false')
         if 'policy' in opts:
             assert opts['policy'] in groups | {'DIRECT', 'REJECT'}
-        if url == external:
+        if url in EXTERNAL:
             assert 'policy' in opts
             continue
         assert url.startswith(BASE+'plugins/') and url.endswith('.lpx'), 'Review external plugin'
@@ -69,7 +69,7 @@ def check_extensions(config):
                     assert re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host), host
                     assert host not in decrypt, f'Duplicate MitM host: {host}'
                     decrypt.add(host)
-    assert external in plugins
+    assert set(EXTERNAL) <= plugins
     assert mitm == {'hostname': '', 'skip-server-cert-verify': 'false'}, 'Check MITM defaults'
     print(f'{len(plugins)} plugin entries, {len(decrypt)-1} local plugin MitM hosts checked')
 

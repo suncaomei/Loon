@@ -1,5 +1,5 @@
 #!name=国内运营商 ASN 直连补充
-#!desc=仅匹配部分运营商与教育网。ASN 可能覆盖境外地址，默认关闭。
+#!desc=仅匹配部分运营商与教育网。ASN 可能覆盖境外地址。
 #!author=Suncaomei
 #!homepage=https://github.com/suncaomei/Loon
 #!icon=https://raw.githubusercontent.com/Orz-3/mini/0e2bab71d8dbe512db9b5e7a9000a5661dd0e327/Color/ASN.png

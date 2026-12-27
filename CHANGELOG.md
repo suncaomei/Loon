@@ -4,9 +4,15 @@
 
 ## 资源变更
 
-按北京时间记录资源快照。上游文件变化只说明内容摘要改变，受监控的第三方脚本仍须人工审核后升级。
+按北京时间记录资源快照。上游文件变化只说明内容摘要改变，官方订阅由 Loon 直接更新。
 
 <!-- updates -->
+
+<!-- inventory 8e30007fdaeb4f54a660b6765565538af309461cf94897ae32d042f9882e2cf1 -->
+### 2026-12-28 · 资源变更
+
+- 仓库文件：更新 Config/Loon.lcf、更新 plugins/ASN_CN.lpx、移除 plugins/BoxJs.lpx、更新 plugins/Clean_CITIC.lpx、更新 plugins/Clean_PSBC.lpx、移除 plugins/Script-Hub.lpx。
+- 启用规则 707 → 759，仓库插件 23 → 21，启用插件 4 → 24。
 
 <!-- inventory 694b8d0c225502cf4268c7154a739a88ef1ab826b59881bc305c748d110bb207 -->
 ### 2026-12-28 · 首次统计

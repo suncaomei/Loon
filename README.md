@@ -14,14 +14,14 @@
 2. 在设备上添加节点订阅，名称自定。更新节点、规则、插件、GeoIP 和 ASN 数据库。
 3. 切换到规则模式，检查地区节点并测速。确认「默认代理」和「最终兜底」选择符合预期。已导入主配置时无需重复安装下方资源。
 
-**解密提醒**　基础 DNS 分流和域名拦截无需 MitM。使用 Sub-Store 管理页面或 HTTPS 重写前，请核对解密主机。银行插件默认关闭。不要上传订阅、CA 私钥、证书密码或完整请求日志。
+**解密提醒**　基础 DNS 分流和域名拦截无需 MitM。使用 Sub-Store 管理页面或 HTTPS 重写前，请核对解密主机。全部插件默认开启，包括银行插件。无需解密银行流量时，请先停用邮储和中信插件。不要上传订阅、CA 私钥、证书密码或完整请求日志。
 
 <!-- catalog:start -->
 ## 资源概览
 
 | 规则集 | 生效规则 | 策略组 | 插件 | DNS 映射 | 图标 |
 | --- | ---: | ---: | --- | ---: | ---: |
-| 27 / 29 开启 | 707 | 17 | 23 个仓库插件 + 1 个外部插件，合计开启 4 个 | 59 | 2274 |
+| 27 / 29 开启 | 759 | 17 | 21 个仓库插件 + 3 个外部插件，合计开启 24 个 | 59 | 2274 |
 
 统计依据为主配置的默认开关。生效规则只计已启用的远程规则集和仓库插件中的分流条目，不含 FINAL、重写、Host 或外部插件的内部规则。共跟踪 14 个上游文件。
 
@@ -74,26 +74,26 @@
 | [DNS 分流](plugins/DNS_Enhanced.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FDNS_Enhanced.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/DNS_Enhanced.lpx) |
 | [HTTPDNS 精确拦截](plugins/Block_HTTPDNS.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBlock_HTTPDNS.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS.lpx) |
 | [广告域名拦截](plugins/Block_Ads.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBlock_Ads.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads.lpx) |
-| [国内运营商 ASN 直连补充](plugins/ASN_CN.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FASN_CN.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/ASN_CN.lpx) |
-| [HTTPDNS 指定 IP 拦截](plugins/Block_HTTPDNS_IP.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBlock_HTTPDNS_IP.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS_IP.lpx) |
-| [可选统计与追踪拦截](plugins/Block_Ads_Enhanced.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBlock_Ads_Enhanced.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads_Enhanced.lpx) |
-| [铁路 12306 广告主机](plugins/Clean_12306.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_12306.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_12306.lpx) |
-| [QQ 系广告投放补充](plugins/Clean_QQ.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_QQ.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_QQ.lpx) |
-| [京东广告投放](plugins/Clean_JD.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_JD.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_JD.lpx) |
-| [微博开屏广告](plugins/Clean_Weibo.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Weibo.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Weibo.lpx) |
-| [微信公众号广告](plugins/Clean_WeChat.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_WeChat.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_WeChat.lpx) |
-| [哔哩哔哩开屏广告](plugins/Clean_Bilibili.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Bilibili.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Bilibili.lpx) |
-| [高德地图开屏广告](plugins/Clean_Amap.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Amap.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Amap.lpx) |
-| [闲鱼开屏广告](plugins/Clean_Goofish.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Goofish.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Goofish.lpx) |
-| [淘宝广告接口](plugins/Clean_Taobao.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Taobao.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Taobao.lpx) |
-| [百度地图广告接口](plugins/Clean_BaiduMap.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_BaiduMap.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_BaiduMap.lpx) |
-| [邮储银行去广告](plugins/Clean_PSBC.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_PSBC.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_PSBC.lpx) |
-| [中信银行去广告](plugins/Clean_CITIC.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_CITIC.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_CITIC.lpx) |
-| [Safari 快捷搜索](plugins/QuickSearch.lpx) | 关 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FQuickSearch.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/QuickSearch.lpx) |
-| [Script-Hub](plugins/Script-Hub.lpx) | 关 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FScript-Hub.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Script-Hub.lpx) |
-| [BoxJS](plugins/BoxJs.lpx) | 关 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBoxJs.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/BoxJs.lpx) |
-| [节点检测工具](plugins/Node_detection_tool.lpx) | 关 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FNode_detection_tool.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Node_detection_tool.lpx) |
-| [TestFlight 安装地区](plugins/TestFlightRegionUnlock.lpx) | 关 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FTestFlightRegionUnlock.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/TestFlightRegionUnlock.lpx) |
+| [国内运营商 ASN 直连补充](plugins/ASN_CN.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FASN_CN.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/ASN_CN.lpx) |
+| [HTTPDNS 指定 IP 拦截](plugins/Block_HTTPDNS_IP.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBlock_HTTPDNS_IP.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS_IP.lpx) |
+| [可选统计与追踪拦截](plugins/Block_Ads_Enhanced.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBlock_Ads_Enhanced.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads_Enhanced.lpx) |
+| [铁路 12306 广告主机](plugins/Clean_12306.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_12306.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_12306.lpx) |
+| [QQ 系广告投放补充](plugins/Clean_QQ.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_QQ.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_QQ.lpx) |
+| [京东广告投放](plugins/Clean_JD.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_JD.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_JD.lpx) |
+| [微博开屏广告](plugins/Clean_Weibo.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Weibo.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Weibo.lpx) |
+| [微信公众号广告](plugins/Clean_WeChat.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_WeChat.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_WeChat.lpx) |
+| [哔哩哔哩开屏广告](plugins/Clean_Bilibili.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Bilibili.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Bilibili.lpx) |
+| [高德地图开屏广告](plugins/Clean_Amap.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Amap.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Amap.lpx) |
+| [闲鱼开屏广告](plugins/Clean_Goofish.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Goofish.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Goofish.lpx) |
+| [淘宝广告接口](plugins/Clean_Taobao.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_Taobao.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Taobao.lpx) |
+| [百度地图广告接口](plugins/Clean_BaiduMap.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_BaiduMap.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_BaiduMap.lpx) |
+| [邮储银行去广告](plugins/Clean_PSBC.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_PSBC.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_PSBC.lpx) |
+| [中信银行去广告](plugins/Clean_CITIC.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_CITIC.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_CITIC.lpx) |
+| [Safari 快捷搜索](plugins/QuickSearch.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FQuickSearch.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/QuickSearch.lpx) |
+| Script-Hub 官方版 | 开 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FScript-Hub-Org%2FScript-Hub%2Fmain%2Fmodules%2Fscript-hub.loon.plugin) · [原文](https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.loon.plugin) |
+| BoxJS 官方版 | 开 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fchavyleung%2Fscripts%2Fmaster%2Fbox%2Frewrite%2Fboxjs.rewrite.loon.plugin) · [原文](https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin) |
+| [节点检测工具](plugins/Node_detection_tool.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FNode_detection_tool.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Node_detection_tool.lpx) |
+| [TestFlight 安装地区](plugins/TestFlightRegionUnlock.lpx) | 开 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FTestFlightRegionUnlock.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/TestFlightRegionUnlock.lpx) |
 | Sub-Store 官方版 | 开 | 需要 | 兜底后备策略 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsub-store-org%2FSub-Store%2Fmaster%2Fconfig%2FLoon.plugin) · [原文](https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin) |
 
 </details>
@@ -110,7 +110,7 @@
 
 ## 维护与来源
 
-北京时间每天 04:23 计划检查上游。有变化时生成 PR，人工审核合并后再更新设备上的远程资源。Script-Hub 和 BoxJS 的入口脚本固定到指定提交，监控到变化后需单独审核升级。
+北京时间每天 04:23 计划检查上游。有变化时生成 PR，人工审核合并后再更新设备上的远程资源。Script-Hub 和 BoxJS 直接订阅官方插件，更新由 Loon 获取，仓库仅监控脚本变化。
 
 [资源统计](Docs/stats.json) · [上游摘要](sources/versions.json) · [示例文件](examples/) · [Loon 官方文档](https://nsloon.app/docs/intro)
 

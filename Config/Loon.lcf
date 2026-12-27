@@ -335,35 +335,35 @@ https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/DNS_Enhanced.lpx,e
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS.lpx,enabled=true
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads.lpx,enabled=true
 
-# 可选网络规则。ASN 可能覆盖境外地址，固定 IP 可能被复用，统计拦截可能影响应用功能。
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/ASN_CN.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS_IP.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads_Enhanced.lpx,enabled=false
+# 增强网络规则。ASN 可能覆盖境外地址，固定 IP 可能被复用，统计拦截可能影响应用功能。
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/ASN_CN.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS_IP.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads_Enhanced.lpx,enabled=true
 
 # 应用净化，按主机拦截，无需 MitM。停用单个插件可排查误拦。
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_12306.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_QQ.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_JD.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Weibo.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_12306.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_QQ.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_JD.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Weibo.lpx,enabled=true
 
 # 应用净化，按 HTTPS 路径重写。需要 MitM，解密范围覆盖插件声明的整个主机。
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_WeChat.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Bilibili.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Amap.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Goofish.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Taobao.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_BaiduMap.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_WeChat.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Bilibili.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Amap.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Goofish.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Taobao.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_BaiduMap.lpx,enabled=true
 
 # 银行应用独立管理。邮储涉及登录主机，若出现证书或连接异常应停用。
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_PSBC.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_CITIC.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_PSBC.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_CITIC.lpx,enabled=true
 
-# 功能插件默认关闭。节点检测仅手动触发，其他四项需要 MitM。
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/QuickSearch.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Script-Hub.lpx,policy=默认代理,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/BoxJs.lpx,policy=默认代理,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Node_detection_tool.lpx,enabled=false
-https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/TestFlightRegionUnlock.lpx,policy=默认代理,enabled=false
+# 功能插件默认开启，Script-Hub 和 BoxJS 直接使用官方订阅。节点检测仅手动触发，其他四项需要 MitM。
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/QuickSearch.lpx,enabled=true
+https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.loon.plugin,policy=默认代理,enabled=true
+https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin,policy=默认代理,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Node_detection_tool.lpx,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/TestFlightRegionUnlock.lpx,policy=默认代理,enabled=true
 
 # 官方 Sub-Store 完整版。访问 https://sub.store 需要 MitM 和受信任的本机证书。
 # 请求脚本、同步定时任务及 sub.store 解密声明由上游插件提供。

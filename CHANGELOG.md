@@ -8,6 +8,20 @@
 
 <!-- updates -->
 
+<!-- inventory b695440c5ae395d62e83c646c8104b8b961c785cafc08182cab71afd84781a25 -->
+### 2026-12-28 · 资源变更
+
+- 仓库文件：更新 Config/Loon.lcf、新增 plugins/BoxJS.lpx、新增 plugins/Script-Hub.lpx、新增 plugins/Sub-Store.lpx、新增 scripts/vendor/Rewrite-Parser.js、新增 scripts/vendor/chavy.boxjs.js、新增 scripts/vendor/cron-sync-artifacts.min.js、新增 scripts/vendor/rule-parser.js、新增 scripts/vendor/script-converter.js、新增 scripts/vendor/script-hub.js、新增 scripts/vendor/sub-store-0.min.js、新增 scripts/vendor/sub-store-1.min.js、新增 scripts/vendor/sub-store-parser.loon.min.js。
+- 上游文件：新增 script-hub.loon.plugin、新增 boxjs.rewrite.loon.plugin、新增 Loon.plugin、新增 cron-sync-artifacts.min.js、新增 sub-store-0.min.js、新增 sub-store-1.min.js、新增 sub-store-parser.loon.min.js。
+- 启用规则 1543 → 1547，仓库插件 21 → 24。
+
+<!-- inventory d2ea534c6b403ffddacd25cc4893859d3f48e47237129ca8c98ca94ff60a418f -->
+### 2026-12-28 · 资源变更
+
+- 仓库文件：更新 plugins/Block_Ads.lpx、更新 plugins/Block_HTTPDNS.lpx、更新 rules/AI.lsr、更新 rules/Telegram.lsr、更新 rules/TikTok.lsr。
+- 上游文件：移除 BlockAdvertisers.lpx、移除 Block_HTTPDNS.lpx、移除 AI.lsr、移除 TikTok.lsr、新增 BanAD.list、新增 global.list、移除 ASN.Telegram.list、移除 Telegram.lsr。
+- 启用规则 759 → 1543。
+
 <!-- inventory 8e30007fdaeb4f54a660b6765565538af309461cf94897ae32d042f9882e2cf1 -->
 ### 2026-12-28 · 资源变更
 

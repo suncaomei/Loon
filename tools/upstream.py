@@ -18,26 +18,34 @@ MONITOR = load('monitor')
 SOURCES = {f'{folder}/{name}': [(item['url'], item['minimum']) for item in items]
            for folder in ('rules', 'plugins') for name, items in load(folder).items()}
 TARGETS = {url: path for path, sources in SOURCES.items() for url, _ in sources}
-KELEE = set(SETTINGS['kelee_hosts'])
-SCRIPT_URLS = {
-    'https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/' + filename
-    for filename in ('script-hub.js', 'rule-parser.js', 'Rewrite-Parser.js', 'script-converter.js')
-} | {'https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js'}
+RULE_URLS = {
+    'https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/global.list',
+    'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list',
+}
+MIRRORS = load('mirrors')
+MIRROR_URLS = set(MIRRORS.values())
+SCRIPT_URLS = {url for path, url in MIRRORS.items() if path.endswith('.js')}
+PREFIXES = (
+    'Script-Hub-Org/Script-Hub/main/', 'chavyleung/scripts/master/box/',
+    'sub-store-org/Sub-Store/master/config/', 'sub-store-org/Sub-Store/release/',
+)
 
 
 def allowed(url):
     u = urlparse(url)
     if u.scheme != 'https' or u.query or u.fragment:
         return False
-    return url in SCRIPT_URLS or u.netloc in KELEE or url.startswith(
+    if url in MIRROR_URLS:
+        return (u.netloc == 'raw.githubusercontent.com' and '..' not in u.path
+                and u.path[1:].startswith(PREFIXES))
+    return url in RULE_URLS or url.startswith(
         'https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/')
 
 
 def download(url):
     if not allowed(url):
         raise ValueError('Unexpected source')
-    headers = {'User-Agent': SETTINGS['user_agent']} if urlparse(url).hostname in KELEE else {}
-    with urlopen(Request(url, headers=headers), timeout=35) as res:
+    with urlopen(Request(url), timeout=35) as res:
         if res.status != 200 or not allowed(res.url):
             raise ValueError(url)
         data = res.read(2_000_001)
@@ -70,11 +78,11 @@ def collect():
                 time.sleep(delays[attempt])
         print('OK', url, len(data), flush=True)
         record = {'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
-        return url, record, data.decode('utf-8-sig') if url in TARGETS else None
+        return url, record, data.decode('utf-8-sig') if url in TARGETS or url in MIRROR_URLS else None
 
     records, texts = {}, {}
     with ThreadPoolExecutor(max_workers=2) as pool:
-        for url, record, text in pool.map(read, sorted(set(TARGETS) | set(MONITOR.values()))):
+        for url, record, text in pool.map(read, sorted(set(TARGETS) | set(MONITOR.values()) | MIRROR_URLS)):
             records[url] = record
             if text is not None:
                 texts[url] = text

@@ -10,11 +10,6 @@ FEATURES = {
 }
 PROXY = {'TestFlightRegionUnlock': 'testflight.apple.com'}
 RAW = 'https://raw.githubusercontent.com/'
-EXTERNAL = {
-    'https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.loon.plugin': 'Script-Hub',
-    'https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin': 'BoxJS',
-    RAW + 'sub-store-org/Sub-Store/master/config/Loon.plugin': 'Sub-Store',
-}
 NODE = RAW + 'suncaomei/Loon/main/scripts/node.js'
 
 

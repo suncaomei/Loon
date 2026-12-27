@@ -21,9 +21,9 @@
 
 | 规则集 | 生效规则 | 策略组 | 插件 | DNS 映射 | 图标 |
 | --- | ---: | ---: | --- | ---: | ---: |
-| 27 / 29 开启 | 759 | 17 | 21 个仓库插件 + 3 个外部插件，合计开启 24 个 | 59 | 2274 |
+| 27 / 29 开启 | 1547 | 17 | 24 个仓库插件 + 0 个外部插件，合计开启 24 个 | 59 | 2274 |
 
-统计依据为主配置的默认开关。生效规则只计已启用的远程规则集和仓库插件中的分流条目，不含 FINAL、重写、Host 或外部插件的内部规则。共跟踪 14 个上游文件。
+统计依据为主配置的默认开关。生效规则只计已启用的远程规则集和仓库插件中的分流条目，不含 FINAL、重写、Host 或外部插件的内部规则。共跟踪 17 个上游文件。
 
 <details>
 <summary>分流规则 · 按主配置顺序查看 29 个规则集</summary>
@@ -33,7 +33,7 @@
 | 规则集 | 条数 | 策略 | 默认 | 订阅 |
 | --- | ---: | --- | --- | --- |
 | [局域网](rules/LAN.lsr) | 28 | DIRECT | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FLAN.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/LAN.lsr) |
-| [人工智能](rules/AI.lsr) | 234 | 美国时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FAI.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/AI.lsr) |
+| [人工智能](rules/AI.lsr) | 476 | 美国时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FAI.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/AI.lsr) |
 | [Telegram](rules/Telegram.lsr) | 31 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTelegram.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/Telegram.lsr) |
 | [TikTok](rules/TikTok.lsr) | 62 | 新国时延优选 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FTikTok.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/TikTok.lsr) |
 | [Apple推送](rules/ApplePush.lsr) | 1 | 默认代理 | 开 | [导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Frules%2FApplePush.lsr) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/rules/ApplePush.lsr) |
@@ -90,11 +90,11 @@
 | [邮储银行去广告](plugins/Clean_PSBC.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_PSBC.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_PSBC.lpx) |
 | [中信银行去广告](plugins/Clean_CITIC.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FClean_CITIC.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_CITIC.lpx) |
 | [Safari 快捷搜索](plugins/QuickSearch.lpx) | 开 | 需要 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FQuickSearch.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/QuickSearch.lpx) |
-| Script-Hub 官方版 | 开 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FScript-Hub-Org%2FScript-Hub%2Fmain%2Fmodules%2Fscript-hub.loon.plugin) · [原文](https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.loon.plugin) |
-| BoxJS 官方版 | 开 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fchavyleung%2Fscripts%2Fmaster%2Fbox%2Frewrite%2Fboxjs.rewrite.loon.plugin) · [原文](https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin) |
+| [Script Hub: 重写 & 规则集转换](plugins/Script-Hub.lpx) | 开 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FScript-Hub.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Script-Hub.lpx) |
+| [BoxJs](plugins/BoxJS.lpx) | 开 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FBoxJS.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/BoxJS.lpx) |
 | [节点检测工具](plugins/Node_detection_tool.lpx) | 开 | 无需 | — | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FNode_detection_tool.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Node_detection_tool.lpx) |
 | [TestFlight 安装地区](plugins/TestFlightRegionUnlock.lpx) | 开 | 需要 | 默认代理 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FTestFlightRegionUnlock.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/TestFlightRegionUnlock.lpx) |
-| Sub-Store 官方版 | 开 | 需要 | 兜底后备策略 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsub-store-org%2FSub-Store%2Fmaster%2Fconfig%2FLoon.plugin) · [原文](https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin) |
+| [Sub-Store](plugins/Sub-Store.lpx) | 开 | 需要 | 兜底后备策略 | [导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fsuncaomei%2FLoon%2Fmain%2Fplugins%2FSub-Store.lpx) · [原文](https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Sub-Store.lpx) |
 
 </details>
 <!-- catalog:end -->
@@ -110,8 +110,8 @@
 
 ## 维护与来源
 
-北京时间每天 04:23 计划检查上游。有变化时生成 PR，人工审核合并后再更新设备上的远程资源。Script-Hub 和 BoxJS 直接订阅官方插件，更新由 Loon 获取，仓库仅监控脚本变化。
+北京时间每天 04:23 计划检查上游。有变化时生成 PR，人工审核合并后再更新设备上的远程资源。Script-Hub、BoxJS、Sub-Store 和 Sub-Store 解析器均从本仓库更新。第三方网页与运行时服务仍需联网。
 
 [资源统计](Docs/stats.json) · [上游摘要](sources/versions.json) · [示例文件](examples/) · [Loon 官方文档](https://nsloon.app/docs/intro)
 
-感谢可莉、VirgilClyne、Sub-Store、Script-Hub、BoxJS 及图标作者。图标来自 [luestr/IconResource](https://github.com/luestr/IconResource)（[CC BY-NC-SA 4.0](icon/LICENSE)）、[Orz-3/mini](https://github.com/Orz-3/mini) 与 [WHATSINStash](https://github.com/shindgewongxj/WHATSINStash)。各资源的许可范围见[来源及许可](Docs/来源及许可.md)。
+感谢 VPSDance、ACL4SSR、VirgilClyne、Sub-Store、Script-Hub、BoxJS 及图标作者。图标来自 [luestr/IconResource](https://github.com/luestr/IconResource)（[CC BY-NC-SA 4.0](icon/LICENSE)）、[Orz-3/mini](https://github.com/Orz-3/mini) 与 [WHATSINStash](https://github.com/shindgewongxj/WHATSINStash)。各资源的许可范围见[来源及许可](Docs/来源及许可.md)。

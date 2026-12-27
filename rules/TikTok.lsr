@@ -23,7 +23,7 @@ DOMAIN-SUFFIX,ttoverseaus.net
 DOMAIN-SUFFIX,ttwstatic.com
 DOMAIN-SUFFIX,tik-tokapi.com
 
-# 以下为上游同步内容，个人规则请编辑 custom/ 下的同名文件。
+# 历史快照，现由本文件直接维护。
 DOMAIN,lf16-campaign.ttlstatic.com
 DOMAIN,lf16-csp.oecstatic.com
 DOMAIN,lf16-pkgcdn.pitaya-clientai.com

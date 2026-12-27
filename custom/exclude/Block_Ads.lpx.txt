@@ -1,1 +1,4 @@
 # 每行一个域名或 ASN，仅排除同名上游条目。
+# 保留 QQ 精确拦截和通用归因服务
+ugdtimg.com
+appsflyer.com

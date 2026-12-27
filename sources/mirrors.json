@@ -1,0 +1,14 @@
+{
+  "plugins/Script-Hub.lpx": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.loon.plugin",
+  "plugins/BoxJS.lpx": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin",
+  "plugins/Sub-Store.lpx": "https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin",
+  "scripts/vendor/script-hub.js": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.js",
+  "scripts/vendor/rule-parser.js": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js",
+  "scripts/vendor/Rewrite-Parser.js": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js",
+  "scripts/vendor/script-converter.js": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js",
+  "scripts/vendor/chavy.boxjs.js": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js",
+  "scripts/vendor/sub-store-0.min.js": "https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-0.min.js",
+  "scripts/vendor/sub-store-1.min.js": "https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-1.min.js",
+  "scripts/vendor/cron-sync-artifacts.min.js": "https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/cron-sync-artifacts.min.js",
+  "scripts/vendor/sub-store-parser.loon.min.js": "https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-parser.loon.min.js"
+}

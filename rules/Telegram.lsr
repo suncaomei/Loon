@@ -22,7 +22,7 @@ IP-ASN,62014,no-resolve
 IP-ASN,62041,no-resolve
 IP-ASN,211157,no-resolve
 
-# 以下为上游同步内容，个人规则请编辑 custom/ 下的同名文件。
+# 历史快照，现由本文件直接维护。
 DOMAIN,api.imem.app
 DOMAIN,api.swiftgram.app
 DOMAIN-SUFFIX,contest.com

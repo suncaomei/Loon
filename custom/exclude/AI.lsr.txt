@@ -3,3 +3,11 @@
 host.livekit.cloud
 turn.livekit.cloud
 developer.amd.com.cn
+# 保留 TikTok 策略，不改写共享验证、支付及云管理服务
+byteoversea.com
+challenges.cloudflare.com
+js.stripe.com
+api.cloudflare.com
+location.microsoft.com
+cognito-identity.us-east-1.amazonaws.com
+sso.amazonaws.com

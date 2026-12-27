@@ -25,6 +25,7 @@ jobs:
         run: node tools/test_node.js
       - name: 检查 README、统计与更新日志
         run: |
+          for file in scripts/vendor/*.js; do node --check "$file"; done
           python3 tools/test_catalog.py
           python3 tools/catalog.py
       - name: 确认检查没有修改受版本控制的文件

@@ -5,10 +5,10 @@ import subprocess
 from pathlib import Path
 from urllib.parse import unquote
 
-from check_features import EXTERNAL
+from mirrors import HOSTS, PARSER, digest, validate_plugin
 from check_rules import BASE, CONFIG, ROOT, rows
 from sync import MARK, SOURCES
-from upstream import MONITOR, TARGETS, allowed
+from upstream import MIRRORS, MONITOR, TARGETS, allowed
 
 
 def check_private(files):
@@ -38,7 +38,7 @@ def check_extensions(config):
     groups = {line.split('=', 1)[0].strip() for sec, line in rows(config)
               if sec == '[Proxy Group]'}
     plugins, mitm = set(), {}
-    decrypt = {'sub.store'}
+    decrypt = set()
     for sec, line in rows(config):
         name = sec.strip('[]').lower()
         assert name not in reserved, f'Unexpected active entry in {sec}'
@@ -56,9 +56,7 @@ def check_extensions(config):
         assert opts.get('pin', 'false') in ('true', 'false')
         if 'policy' in opts:
             assert opts['policy'] in groups | {'DIRECT', 'REJECT'}
-        if url in EXTERNAL:
-            assert 'policy' in opts
-            continue
+        mirror = Path(url).stem in HOSTS
         assert url.startswith(BASE+'plugins/') and url.endswith('.lpx'), 'Review external plugin'
         for part, entry in rows((ROOT/url[len(BASE):]).read_text(encoding='utf8')):
             if part.lower() == '[mitm]':
@@ -66,12 +64,13 @@ def check_extensions(config):
                 assert key.strip() == 'hostname'
                 for host in hosts.lower().split(','):
                     host = host.strip()
-                    assert re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host), host
+                    assert re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+', host) or (mirror and host in HOSTS[Path(url).stem]), host
                     assert host not in decrypt, f'Duplicate MitM host: {host}'
                     decrypt.add(host)
-    assert set(EXTERNAL) <= plugins
+    assert {BASE+'plugins/'+name+'.lpx' for name in HOSTS} <= plugins
+    assert re.findall(r'^resource-parser *= *(.+)$', config, re.M) == [BASE + PARSER]
     assert mitm == {'hostname': '', 'skip-server-cert-verify': 'false'}, 'Check MITM defaults'
-    print(f'{len(plugins)} plugin entries, {len(decrypt)-1} local plugin MitM hosts checked')
+    print(f'{len(plugins)} plugin entries, {len(decrypt)} local plugin MitM hosts checked')
 
 
 def check_config(files):
@@ -121,10 +120,17 @@ def check_examples():
 
 
 def check_custom():
-    tracked = set(TARGETS) | set(MONITOR.values())
+    tracked = set(MIRRORS.values()) | set(TARGETS) | set(MONITOR.values())
     assert all(map(allowed, tracked))
     versions = json.loads((ROOT/'sources/versions.json').read_text(encoding='utf8'))
     assert set(versions) == tracked, 'Source and version lists differ'
+    used = {PARSER}
+    for path, url in MIRRORS.items():
+        text = (ROOT/path).read_text(encoding='utf8')
+        assert versions[url]['published_sha256'] == digest(text), path
+        if path.endswith('.lpx'):
+            used.update(validate_plugin(Path(path).stem, text, BASE))
+    assert used == {p for p in MIRRORS if p.endswith('.js')}
     for path in SOURCES:
         manual = (ROOT/'custom'/path).read_text(encoding='utf8').rstrip()
         result = (ROOT/path).read_text(encoding='utf8')

@@ -4,8 +4,9 @@ import re
 from pathlib import Path
 import json
 
-from check_rules import ROOT, main as check
-from upstream import SOURCES, SETTINGS, collect
+from mirrors import render, digest
+from check_rules import BASE, ROOT, main as check
+from upstream import MIRRORS, SOURCES, SETTINGS, collect
 
 MARK = "# 以下为上游同步内容，个人规则请编辑 custom/ 下的同名文件。"
 DOMAIN = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}")
@@ -14,36 +15,18 @@ DOMAIN = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}")
 def parse(text, url, output):
     if re.search(r"<(?:!doctype|html|body)\b", text, re.I):
         raise ValueError("HTML: " + url)
-    plugin = url.endswith(".lpx")
-    active = not plugin
     result = set()
     for line in text.splitlines():
-        line = line.split("//")[0].split("#")[0].strip()
-        if line.startswith("["):
-            active = plugin and line.lower() == "[rule]"
-        if not active or not line:
+        fields = [x.strip() for x in line.split("//")[0].split("#")[0].split(",")]
+        if len(fields) != 2 or fields[0] not in ("DOMAIN", "DOMAIN-SUFFIX"):
             continue
-        fields = [x.strip() for x in line.split(",")]
-        if len(fields) < 2:
-            continue
-        kind, value, *opts = fields
-        value = value.lower()
-        if kind == "IP-ASN" and output == "rules/Telegram.lsr":
-            if opts == ["no-resolve"] and re.fullmatch("[1-9][0-9]{0,9}", value):
-                result.add(f"IP-ASN,{value},no-resolve")
-            continue
+        kind, value = fields[0], fields[1].lower()
         if not DOMAIN.fullmatch(value) or len(value) > 253:
             continue
-        if output.endswith(".lpx"):
-            if kind != "DOMAIN" or opts != (["REJECT"] if plugin else []):
-                continue
-            if "HTTPDNS" in output and "httpdns" not in value:
-                continue
-            if "Ads" in output and not re.search(r"^(?:ads?|adtrack|adservice|adserver|adlog|adapi|adx)[.-]", value):
-                continue
-            result.add(f"DOMAIN,{value},REJECT")
-        elif not opts and kind in ("DOMAIN", "DOMAIN-SUFFIX"):
-            result.add(f"{kind},{value}")
+        if output == "plugins/Block_HTTPDNS.lpx" and kind != "DOMAIN":
+            continue
+        action = ",REJECT" if output.endswith(".lpx") else ""
+        result.add(f"{kind},{value}{action}")
     return result
 
 
@@ -71,11 +54,15 @@ def generate(fetch):
         suffixes = {line.split(",")[1] for line in manual.splitlines()
                     if line.startswith("DOMAIN-SUFFIX,")}
         added = []
+        # Never broaden a manual or excluded host into an upstream suffix.
+        protected = fixed | excluded
         for rule in sorted(entries, key=lambda r: (r.count("."), r)):
             kind, value, *_ = rule.split(",")
             if value in fixed | excluded or any(value.endswith("."+s) for s in suffixes):
                 continue
             if kind == "DOMAIN-SUFFIX":
+                if any(host.endswith("." + value) for host in protected):
+                    continue
                 suffixes.add(value)
             added.append(rule)
         old = set(previous.strip().splitlines())
@@ -85,7 +72,6 @@ def generate(fetch):
         updates[path] = manual.rstrip()+"\n"
         if added:
             updates[path] += "\n"+MARK+"\n"+"\n".join(sorted(added))+"\n"
-    check(updates, preview_enabled=False)
     return updates
 
 
@@ -95,6 +81,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     records, texts = collect()
     updates = generate(texts.__getitem__)
+    snapshots = render(MIRRORS, texts, BASE)
+    updates.update(snapshots)
+    for path, text in snapshots.items():
+        records[MIRRORS[path]]['published_sha256'] = digest(text)
+    check(updates, preview_enabled=False)
     lock = 'sources/versions.json'
     previous = json.loads((ROOT/lock).read_text(encoding='utf8')) if (ROOT/lock).exists() else {}
     for url, version in records.items():
@@ -103,4 +94,5 @@ if __name__ == "__main__":
     updates[lock] = json.dumps(records, indent=2, sort_keys=True)+'\n'
     for path, content in updates.items():
         if args.write:
+            (ROOT/path).parent.mkdir(parents=True, exist_ok=True)
             (ROOT/path).write_text(content, encoding="utf-8", newline="\n")

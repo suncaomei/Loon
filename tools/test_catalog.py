@@ -45,8 +45,7 @@ class CatalogueTests(unittest.TestCase):
                 self.assertTrue(path.is_file(), url)
                 self.assertEqual(kind, {'.lcf':'sub','.json':'iconset','.lpx':'plugin','.lsr':'rules'}[path.suffix])
             else:
-                self.assertEqual(kind, 'plugin')
-                self.assertIn(url, catalog.EXTERNAL)
+                self.fail('External import: ' + url)
 
     def test_local_document_links(self):
         for page in [catalog.ROOT/'README.md', catalog.ROOT/'CHANGELOG.md',

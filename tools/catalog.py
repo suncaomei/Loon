@@ -7,7 +7,6 @@ from pathlib import Path
 import re
 from urllib.parse import quote, urlsplit
 
-from check_features import EXTERNAL
 from check_rules import BASE, ROOT, rows
 
 STATS = 'Docs/stats.json'
@@ -40,7 +39,7 @@ def inventory():
                   enabled_plugins=0, active_rules=0, active_hosts=0, mitm_hosts=0)
     files = {}
     hosts = set()
-    for path in ('Config/Loon.lcf', 'icon/icons.json', *sorted(ROOT.glob('scripts/*.js'))):
+    for path in ('Config/Loon.lcf', 'icon/icons.json', *sorted(ROOT.glob('scripts/**/*.js'))):
         key = path if isinstance(path, str) else path.relative_to(ROOT).as_posix()
         files[key] = fingerprint(read(key))
     for section, line in items:
@@ -78,8 +77,7 @@ def inventory():
                 if enabled and sec == '[Host]':
                     counts['active_hosts'] += 1
         else:
-            counts['external_plugins'] += 1
-            name, mitm = EXTERNAL[url] + ' 官方版', True
+            raise ValueError('Unreviewed external plugin: ' + url)
         plugins.append(f"| {name} | {state} | {'需要' if mitm else '无需'} | {opts.get('policy','—')} | {links(url,'plugin')} |")
     counts['mitm_hosts'] = len(hosts)
     versions = json.loads(read('sources/versions.json'))

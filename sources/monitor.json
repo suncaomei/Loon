@@ -1,9 +1,4 @@
 {
   "Fries-DNS": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/plugin/DNS.plugin",
-  "Fries-ASN": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list",
-  "ScriptHub-Web": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-hub.js",
-  "ScriptHub-Rule": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/rule-parser.js",
-  "ScriptHub-Rewrite": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/Rewrite-Parser.js",
-  "ScriptHub-Converter": "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/script-converter.js",
-  "BoxJS": "https://raw.githubusercontent.com/chavyleung/scripts/master/box/chavy.boxjs.js"
+  "Fries-ASN": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list"
 }

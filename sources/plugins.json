@@ -1,18 +1,14 @@
 {
   "Block_Ads.lpx": [
     {
-      "url": "https://hub.kelee.one/plugins/BlockAdvertisers.lpx",
-      "minimum": 8
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list",
+      "minimum": 350
     }
   ],
   "Block_HTTPDNS.lpx": [
     {
-      "url": "https://hub.kelee.one/plugins/Block_HTTPDNS.lpx",
-      "minimum": 4
-    },
-    {
       "url": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/HTTPDNS.Block.list",
-      "minimum": 5
+      "minimum": 20
     }
   ]
 }

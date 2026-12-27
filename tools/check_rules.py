@@ -3,6 +3,7 @@ import ipaddress
 import re
 from pathlib import Path
 from check_apps import CASES, check_app
+from mirrors import HOSTS, validate_plugin
 from check_features import FEATURES, check_feature
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,6 +63,10 @@ def main(overrides=None, preview_enabled=True):
             assert icon.startswith("https://raw.githubusercontent.com/Orz-3/mini/0e2bab71d8dbe512db9b5e7a9000a5661dd0e327/Color/") or (icon.startswith(BASE) and (ROOT / icon[len(BASE):]).is_file())
             entries = list(rows(src))
             name = Path(path).stem
+            if name in HOSTS:
+                validate_plugin(name, src, BASE)
+                assert opt['policy'] == ('兜底后备策略' if name == 'Sub-Store' else '默认代理')
+                continue
             if name in FEATURES:
                 check_feature(name, entries, opt)
                 continue
@@ -90,7 +95,7 @@ def main(overrides=None, preview_enabled=True):
             assert section == '[Remote Rule]' and opt['policy'] in groups | {'DIRECT','REJECT'}
             for _, rule in rows(src):
                 ordered.append((1, rule, opt['policy'], enabled))
-    assert paths == {p.relative_to(ROOT).as_posix() for pattern in ('rules/*.lsr','plugins/*.lpx') for p in ROOT.glob(pattern)}
+    assert paths == {p.relative_to(ROOT).as_posix() for pattern in ('rules/*.lsr','plugins/*.lpx') for p in ROOT.glob(pattern)} | {p for p in (overrides or {}) if p.endswith(('.lsr', '.lpx'))}
     assert app_checks == set(CASES)
     assert all('plugins/'+name+'.lpx' in paths for name in FEATURES)
     for name, entries in restricted.items():
@@ -165,7 +170,7 @@ def main(overrides=None, preview_enabled=True):
     # Embed our resources without changing the user's real subscription settings.
     result = ['# 本地预览：自有规则与插件已内联，修改主配置后重新生成。']
     for line in config.splitlines():
-        if line.startswith(BASE):
+        if line.startswith(BASE) and Path(line.split(',')[0]).stem not in HOSTS:
             continue
         if line.startswith('FINAL,'):
             result.extend(inline)

@@ -48,7 +48,7 @@ internet-test-url = http://wifi.vivo.com.cn/generate_204
 test-timeout = 5
 # Sub-Store 官方订阅解析脚本。原生 Loon 订阅通常无需转换。
 # 仅在订阅需要转换格式时，为对应订阅设置 parser-enabled=true。
-resource-parser = https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-parser.loon.min.js
+resource-parser = https://raw.githubusercontent.com/suncaomei/Loon/main/scripts/vendor/sub-store-parser.loon.min.js
 # 根据 Wi-Fi 名称或蜂窝网络自动切换 Loon 运行模式。网络名称须使用英文双引号。
 # default 表示其他未指定的网络，cellular 表示蜂窝网络。
 # direct 为全局直连，rule 为规则分流，proxy 为全局代理。
@@ -358,16 +358,16 @@ https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_BaiduMap.lpx
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_PSBC.lpx,enabled=true
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_CITIC.lpx,enabled=true
 
-# 功能插件默认开启，Script-Hub 和 BoxJS 直接使用官方订阅。节点检测仅手动触发，其他四项需要 MitM。
+# 功能插件默认开启，Script-Hub 和 BoxJS 使用仓库同步版。节点检测仅手动触发，其他四项需要 MitM。
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/QuickSearch.lpx,enabled=true
-https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.loon.plugin,policy=默认代理,enabled=true
-https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.loon.plugin,policy=默认代理,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Script-Hub.lpx,policy=默认代理,enabled=true
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/BoxJS.lpx,policy=默认代理,enabled=true
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Node_detection_tool.lpx,enabled=true
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/TestFlightRegionUnlock.lpx,policy=默认代理,enabled=true
 
-# 官方 Sub-Store 完整版。访问 https://sub.store 需要 MitM 和受信任的本机证书。
-# 请求脚本、同步定时任务及 sub.store 解密声明由上游插件提供。
-https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Loon.plugin,policy=兜底后备策略,enabled=true
+# Sub-Store 完整版（仓库同步）。访问 https://sub.store 需要 MitM 和受信任的本机证书。
+# 请求脚本、同步定时任务及 sub.store 解密声明由仓库同步的插件提供。
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Sub-Store.lpx,policy=兜底后备策略,enabled=true
 
 [MITM]
 # 留空表示主配置不追加域名。开启 MitM 后，已启用插件的解密声明仍会生效。

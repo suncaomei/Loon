@@ -1,24 +1,8 @@
 {
   "AI.lsr": [
     {
-      "url": "https://kelee.one/Tool/Loon/Lsr/AI.lsr",
-      "minimum": 30
-    }
-  ],
-  "TikTok.lsr": [
-    {
-      "url": "https://kelee.one/Tool/Loon/Lsr/TikTok.lsr",
-      "minimum": 15
-    }
-  ],
-  "Telegram.lsr": [
-    {
-      "url": "https://rule.kelee.one/Loon/Telegram.lsr",
-      "minimum": 8
-    },
-    {
-      "url": "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.Telegram.list",
-      "minimum": 5
+      "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/loon/global.list",
+      "minimum": 300
     }
   ]
 }

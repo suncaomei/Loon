@@ -58,20 +58,22 @@ def download(url):
 
 def collect():
     def read(url):
-        for attempt in range(3):
+        delays = (3, 8, 16, 32)
+        for attempt in range(len(delays) + 1):
             try:
                 data = download(url)
                 break
-            except (OSError, ValueError):
-                if attempt == 2:
-                    raise
-                time.sleep(2**attempt)
+            except (OSError, ValueError) as exc:
+                if attempt == len(delays):
+                    raise RuntimeError(f'Download failed: {url}') from exc
+                print(f'Retrying {url} in {delays[attempt]}s: {exc}', flush=True)
+                time.sleep(delays[attempt])
         print('OK', url, len(data), flush=True)
         record = {'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)}
         return url, record, data.decode('utf-8-sig') if url in TARGETS else None
 
     records, texts = {}, {}
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         for url, record, text in pool.map(read, sorted(set(TARGETS) | set(MONITOR.values()))):
             records[url] = record
             if text is not None:

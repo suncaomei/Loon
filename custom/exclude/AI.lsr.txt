@@ -1,1 +1,5 @@
 # 每行一个域名或 ASN，仅排除同名上游条目。
+# 通用通信中继、开发文档不强制走美国
+host.livekit.cloud
+turn.livekit.cloud
+developer.amd.com.cn

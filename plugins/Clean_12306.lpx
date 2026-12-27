@@ -1,0 +1,7 @@
+#!name=铁路 12306 广告主机
+#!desc=按主机拦截，无需解密。若影响功能可单独停用。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/12306.png
+
+[Rule]
+DOMAIN,ad.12306.cn,REJECT

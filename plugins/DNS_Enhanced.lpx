@@ -9,6 +9,7 @@
 router.asus.com = server:system
 router.synology.com = server:system
 routerlogin.net = server:system
+www.routerlogin.net = server:system
 orbilogin.com = server:system
 miwifi.com = server:system
 www.miwifi.com = server:system
@@ -19,6 +20,14 @@ falogin.cn = server:system
 tendawifi.com = server:system
 mediarouter.home = server:system
 zte.home = server:system
+
+unifi.local = server:system
+amplifi.lan = server:system
+myrouter.local = server:system
+tplinkmodem.net = server:system
+routerlogin.com = server:system
+linksyssmartwifi.com = server:system
+www.linksyssmartwifi.com = server:system
 
 # 阿里服务。分别覆盖根域名和子域名。
 taobao.com = server:https://dns.alidns.com/dns-query
@@ -41,3 +50,27 @@ qpic.cn = server:https://doh.pub/dns-query
 *.qpic.cn = server:https://doh.pub/dns-query
 weixin.com = server:https://doh.pub/dns-query
 *.weixin.com = server:https://doh.pub/dns-query
+
+# 阿里电商及地图。
+alibaba.com = server:https://dns.alidns.com/dns-query
+*.alibaba.com = server:https://dns.alidns.com/dns-query
+1688.com = server:https://dns.alidns.com/dns-query
+*.1688.com = server:https://dns.alidns.com/dns-query
+tbcache.com = server:https://dns.alidns.com/dns-query
+*.tbcache.com = server:https://dns.alidns.com/dns-query
+amap.com = server:https://dns.alidns.com/dns-query
+*.amap.com = server:https://dns.alidns.com/dns-query
+goofish.com = server:https://dns.alidns.com/dns-query
+*.goofish.com = server:https://dns.alidns.com/dns-query
+
+# 腾讯邮箱、静态资源与微信。
+qqmail.com = server:https://doh.pub/dns-query
+*.qqmail.com = server:https://doh.pub/dns-query
+gtimg.com = server:https://doh.pub/dns-query
+*.gtimg.com = server:https://doh.pub/dns-query
+qlogo.cn = server:https://doh.pub/dns-query
+*.qlogo.cn = server:https://doh.pub/dns-query
+wechat.com = server:https://doh.pub/dns-query
+*.wechat.com = server:https://doh.pub/dns-query
+wechatapp.com = server:https://doh.pub/dns-query
+*.wechatapp.com = server:https://doh.pub/dns-query

@@ -2,6 +2,7 @@
 import ipaddress
 import re
 from pathlib import Path
+from check_apps import CASES, check_app
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://raw.githubusercontent.com/suncaomei/Loon/main/'
@@ -42,6 +43,8 @@ def main(overrides=None, preview_enabled=True):
     paths = set()
     ordered = []
     hosts = {}
+    app_checks = set()
+    optional = {}
     seen = set()
     for section, line in rows(config):
         if not line.startswith(BASE):
@@ -56,7 +59,16 @@ def main(overrides=None, preview_enabled=True):
         if section == '[Plugin]':
             icon = re.search(r'^#!icon=(.+)$', src, re.M)[1]
             assert icon.startswith("https://raw.githubusercontent.com/Orz-3/mini/0e2bab71d8dbe512db9b5e7a9000a5661dd0e327/Color/") or (icon.startswith(BASE) and (ROOT / icon[len(BASE):]).is_file())
-            for part, rule in rows(src):
+            entries = list(rows(src))
+            name = Path(path).stem
+            if name.startswith('Clean_') or name in ('Block_HTTPDNS_IP', 'Block_Ads_Enhanced', 'ASN_CN'):
+                assert not enabled, path
+            if any(part in ('[MitM]', '[Rewrite]') for part, _ in entries):
+                assert not enabled and name.startswith('Clean_')
+                check_app(name[6:], entries)
+                app_checks.add(name[6:])
+                continue
+            for part, rule in entries:
                 if part == '[Host]':
                     key, val = rule.split(' = ')
                     assert key not in hosts and val in ('server:system','server:https://doh.pub/dns-query','server:https://dns.alidns.com/dns-query')
@@ -67,12 +79,31 @@ def main(overrides=None, preview_enabled=True):
                 assert part == '[Rule]', part
                 kind, value, policy, *rest = rule.split(',')
                 assert policy in ('DIRECT','REJECT')
+                if not enabled:
+                    optional.setdefault(name, []).append((kind, value, policy))
                 ordered.append((0, ','.join([kind,value,*rest]), policy, enabled))
         else:
             assert section == '[Remote Rule]' and opt['policy'] in groups | {'DIRECT','REJECT'}
             for _, rule in rows(src):
                 ordered.append((1, rule, opt['policy'], enabled))
     assert paths == {p.relative_to(ROOT).as_posix() for pattern in ('rules/*.lsr','plugins/*.lpx') for p in ROOT.glob(pattern)}
+    assert app_checks == set(CASES)
+    for name, entries in optional.items():
+        for kind, value, action in entries:
+            if name == 'ASN_CN':
+                assert kind == 'IP-ASN' and action == 'DIRECT'
+            elif name == 'Block_HTTPDNS_IP':
+                network = ipaddress.ip_network(value)
+                assert kind == 'IP-CIDR' and action == 'REJECT' and network.prefixlen == 32
+                assert network.is_global and str(network.network_address) not in {
+                    '223.5.5.5','223.6.6.6','119.29.29.29','1.12.12.12','120.53.53.53'}
+            else:
+                assert kind == 'DOMAIN' and action == 'REJECT', name
+    for key, line in hosts.items():
+        if key.startswith('*.'):
+            assert line[2:] == hosts[key[2:]], key
+        elif not line.endswith('server:system'):
+            assert '*.'+key in hosts, key
     inline, domains = [], []
     for _, rule, policy, enabled in sorted(ordered, key=lambda x:x[0]):
         kind, value = validate(rule)
@@ -93,11 +124,27 @@ def main(overrides=None, preview_enabled=True):
         'gemini.google.com':'美国时延优选','copilot.microsoft.com':'美国时延优选',
         'login.microsoftonline.com':'DIRECT','api.telegram.org':'默认代理',
         'www.tiktok.com':'新国时延优选','httpdns.bilivideo.com':'REJECT',
-        'www.bilivideo.com':'DIRECT','dns.alidns.com':None,'doh.pub':None,
+        'www.bilivideo.com':'DIRECT','dns.alidns.com':'DIRECT','doh.pub':'DIRECT',
         'dns.weixin.qq.com':'REJECT','weixin.qq.com':'DIRECT',
         'test.invalid':None,
         'arxiv.org':'默认代理','ads.youtube.com':'REJECT','www.youtube.com':'默认代理',
+        'www.routerlogin.net':'DIRECT', 'routerlogin.net':'DIRECT', 'tplinkwifi.net':'DIRECT',
+        'gs2.ww.prod.dl.playstation.net':'DIRECT','store.playstation.com':'默认代理',
+        'developer.amd.com.cn':'DIRECT','host.livekit.cloud':None,'isnssdk.com':None,
+        'dns.jd.com':'REJECT','pay.jd.com':'DIRECT','login-service.mobile-bank.psbc.com':'DIRECT',
+        'mobile.12306.cn':'DIRECT','mp.weixin.qq.com':'DIRECT','login.taobao.com':'DIRECT',
+        'mobads.baidu.com':'REJECT','www.baidu.com':'DIRECT','dsp-x.jd.com':'DIRECT',
+        'stat.y.qq.com':'DIRECT','www.github.com':'默认代理','chatgpt.com':'美国时延优选',
+        'store.steampowered.com':'默认代理','cdn.steamcontent.com':'DIRECT',
+        'www.netflix.com':'默认代理','www.disneyplus.com':'默认代理','max.com':'默认代理',
+        'www.mytvsuper.com':'香港时延优选','www.gamer.com.tw':'台湾时延优选',
+        'www.instagram.com':'默认代理','x.com':'默认代理','www.reddit.com':'默认代理',
+        'scholar.google.com':'默认代理','www.google.com':'默认代理','www.speedtest.net':None,
+        'www.coinbase.com':None,
     }
+    for key, line in hosts.items():
+        if not key.startswith('*.'):
+            tests[key] = 'DIRECT'
     for domain, expected in tests.items():
         actual = next((p for k,v,p in domains if domain==v or (k=='DOMAIN-SUFFIX' and domain.endswith('.'+v))),None)
         assert actual == expected, (domain,actual,expected)
@@ -123,7 +170,7 @@ def main(overrides=None, preview_enabled=True):
     preview = ROOT / 'private/Loon.preview.lcf'
     preview.parent.mkdir(exist_ok=True)
     preview.write_text('\n'.join(result)+'\n', encoding='utf-8')
-    print(f'{len(paths)} resources, {len(inline)} active rules, {len(hosts)} host mappings, {len(tests)} domain checks passed')
+    print(f'{len(paths)} resources, {len(inline)} active rules, {len(hosts)} host mappings, {len(tests)} domain checks, {len(app_checks)} rewrite plugins passed')
 
 
 if __name__ == '__main__':

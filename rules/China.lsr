@@ -26,4 +26,19 @@ DOMAIN-SUFFIX,youku.com
 DOMAIN-SUFFIX,iqiyi.com
 DOMAIN-SUFFIX,qiyi.com
 DOMAIN-SUFFIX,tencent.com
+DOMAIN-SUFFIX,amap.com
+DOMAIN-SUFFIX,1688.com
+DOMAIN-SUFFIX,tbcache.com
+DOMAIN-SUFFIX,goofish.com
+DOMAIN-SUFFIX,gtimg.com
+DOMAIN-SUFFIX,qqmail.com
+DOMAIN-SUFFIX,jdcloud.com
+DOMAIN-SUFFIX,jdpay.com
+DOMAIN-SUFFIX,sinaimg.com
+DOMAIN-SUFFIX,126.net
+DOMAIN-SUFFIX,126.com
+DOMAIN,dns.alidns.com
+DOMAIN,doh.pub
+DOMAIN-SUFFIX,psbc.com
+# 所有域名规则之后再用地理库兜底。
 GEOIP,CN

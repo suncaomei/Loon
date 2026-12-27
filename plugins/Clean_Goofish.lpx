@@ -1,0 +1,10 @@
+#!name=闲鱼开屏广告
+#!desc=仅匹配指定广告路径。需 MitM，解密范围涉及整个主机。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/Other_icon/120px/RemoveAds.png
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/(?:acs\.m\.goofish\.com|g\-acs\.m\.goofish\.com)(?::443)?\/gw\/mtop\.[a-z0-9_.]+\.splash\.ads(?:\/[0-9.]+)?\/?(?:\?.*)?$/ then reject_dict(200)
+
+[MitM]
+hostname = acs.m.goofish.com, g-acs.m.goofish.com

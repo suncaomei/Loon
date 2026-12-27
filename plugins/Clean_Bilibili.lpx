@@ -1,0 +1,10 @@
+#!name=哔哩哔哩开屏广告
+#!desc=仅匹配指定广告路径。需 MitM，解密范围涉及整个主机。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/Bilibili.png
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/(?:app\.bilibili\.com)(?::443)?\/x\/v2\/splash\/(?:list|show)(?:\?.*)?$/ then reject_dict(200)
+
+[MitM]
+hostname = app.bilibili.com

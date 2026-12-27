@@ -27,6 +27,20 @@ DOMAIN,adsfile.qq.com,REJECT
 DOMAIN,cpro.baidu.com,REJECT
 DOMAIN,pos.baidu.com,REJECT
 
+# 指定广告服务，不阻断登录、验证码、消息推送或崩溃上报。
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+DOMAIN,cpro.baidustatic.com,REJECT
+DOMAIN,miniapp-ad.cdn.bcebos.com,REJECT
+DOMAIN,adsmind.gdtimg.com,REJECT
+DOMAIN,adsmind.ugdtimg.com,REJECT
+DOMAIN,tmead.y.qq.com,REJECT
+DOMAIN,tmeadbak.y.qq.com,REJECT
+DOMAIN,tmeadcomm.y.qq.com,REJECT
+DOMAIN,iad.g.163.com,REJECT
+DOMAIN,et.tanx.com,REJECT
+DOMAIN,df.tanx.com,REJECT
+
 # 以下为上游同步内容，个人规则请编辑 custom/ 下的同名文件。
 DOMAIN,ad-evods.tianya.tv,REJECT
 DOMAIN,ad.aggrxinc.com,REJECT

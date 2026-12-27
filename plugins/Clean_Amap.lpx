@@ -1,0 +1,10 @@
+#!name=高德地图开屏广告
+#!desc=仅匹配指定广告路径。需 MitM，解密范围涉及整个主机。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/Amap.png
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/(?:m5\.amap\.com|m5\-zb\.amap\.com|amap\-aos\-info\-nogw\.amap\.com)(?::443)?\/ws\/(?:aos|valueadded)\/alimama\/splash_screen\/?(?:\?.*)?$/ then reject_dict(200)
+
+[MitM]
+hostname = m5.amap.com, m5-zb.amap.com, amap-aos-info-nogw.amap.com

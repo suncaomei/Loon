@@ -48,3 +48,7 @@ DOMAIN,httpdns.n.netease.com,REJECT
 DOMAIN,httpdns-sdk.n.netease.com,REJECT
 DOMAIN,httpdns.yunxindns.com,REJECT
 DOMAIN,httpdns.zybang.com,REJECT
+
+# 专用解析入口，避免拦截父域。
+DOMAIN,dns.jd.com,REJECT
+DOMAIN,dns.weibo.cn,REJECT

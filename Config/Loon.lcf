@@ -18,7 +18,7 @@ bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,1
 # 加密 DNS 失败时，Loon 默认回落到普通 DNS。可在客户端关闭回落。
 dns-server = system
 # 配置 DNS over HTTPS，多个地址使用英文逗号分隔。
-doh-server = https://dns.alidns.com/dns-query
+doh-server = https://dns.alidns.com/dns-query,https://doh.pub/dns-query
 # 配置 DNS over QUIC，地址必须以 quic:// 开头，默认端口为 853。
 # doq-server = quic://dns.adguard-dns.com:853
 # 配置 DNS over HTTP/3，可使用 h3:// 或 HTTPS URL。
@@ -57,7 +57,7 @@ resource-parser = https://raw.githubusercontent.com/sub-store-org/Sub-Store/rele
 # 这些域名返回真实 IP，不使用 Fake IP。实际出口仍由分流策略决定。
 # *.apple.com、*.icloud.com 用于 Apple 和 iCloud 服务。
 # *.lan、*.local 用于局域网设备，pool.ntp.org 及其子域名用于网络校时。
-real-ip = *.apple.com,*.icloud.com,*.lan,*.local,pool.ntp.org,*.pool.ntp.org
+real-ip = *.apple.com,*.icloud.com,*.lan,*.local,pool.ntp.org,*.pool.ntp.org,*.home.arpa,*.msftconnecttest.com,*.msftncsi.com
 # 选择出站网络接口。auto 由系统自动选择。
 # cellular 在 Wi-Fi 与蜂窝网络同时可用时使用蜂窝网络。
 # performance 选择表现最好的接口，balance 均衡使用可用接口。
@@ -269,52 +269,52 @@ https://raw.githubusercontent.com/suncaomei/Loon/main/rules/China.lsr,policy=DIR
 
 [Rewrite]
 # 使用命名捕获组将 HTTP URL 重定向到 HTTPS；redirect 支持 302 和 307。
-request if ${url} ~= /^http:\/\/example\.com(\/.*)$/ as url_match then redirect(302, "https://example.com${url_match.1}")
+# request if ${url} ~= /^http:\/\/example\.com(\/.*)$/ as url_match then redirect(302, "https://example.com${url_match.1}")
 # 同时匹配 URL、请求方法并连续修改多个请求 Header。
-request if ${url} ~= /^https:\/\/api\.example\.com\// && ${request.method} == "POST" then request.header.set("X-Loon", "true") | request.header.del("X-Legacy")
+# request if ${url} ~= /^https:\/\/api\.example\.com\// && ${request.method} == "POST" then request.header.set("X-Loon", "true") | request.header.del("X-Legacy")
 # 命中广告请求时直接返回空字典响应。
-request if ${url} ~= /^https:\/\/ads\.example\.com\// then reject_dict(200)
+# request if ${url} ~= /^https:\/\/ads\.example\.com\// then reject_dict(200)
 # 响应阶段可组合状态码、Header 条件并修改 JSON Body。
-response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 && ${response.header['Content-Type']} ~= /^application\/json/i then response.json.replace("data.enabled", true) | response.json.delete("data.ads")
+# response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 && ${response.header['Content-Type']} ~= /^application\/json/i then response.json.replace("data.enabled", true) | response.json.delete("data.ads")
 # 使用 Raw String 构造 JSON Mock 响应，并同时设置响应 Header。
-response if ${url} ~= /^https:\/\/mock\.example\.com\// then response.body.mock("json", `{"code":0,"message":"ok"}`, 200) | response.header.set("Cache-Control", "no-store")
+# response if ${url} ~= /^https:\/\/mock\.example\.com\// then response.body.mock("json", `{"code":0,"message":"ok"}`, 200) | response.header.set("Cache-Control", "no-store")
 
 [Host]
 # 将域名映射到固定 IP。
-fixed.example.com = 192.0.2.20
+# fixed.example.com = 192.0.2.20
 # 将一个域名映射到多个固定 IP。列表用双引号包住，支持混合 IPv4 和 IPv6。
-fixed-multi.example.com = "192.0.2.21,192.0.2.22,2001:db8::20"
+# fixed-multi.example.com = "192.0.2.21,192.0.2.22,2001:db8::20"
 # 将域名映射到另一个域名；use-in-proxy=true 表示代理连接也使用该映射。
-alias.example.com = origin.example.com,use-in-proxy=true
+# alias.example.com = origin.example.com,use-in-proxy=true
 # 为指定域名选择传统 DNS 服务器。
-dns.example.com = server:223.5.5.5
+# dns.example.com = server:223.5.5.5
 # 为域名或域名别名的目标指定多个 DNS 服务器。列表用双引号包住。
-dns-multi.example.com = server:"223.5.5.5,119.29.29.29"
-alias-multi.example.com = origin.example.com,server="223.5.5.5,119.29.29.29"
+# dns-multi.example.com = server:"223.5.5.5,119.29.29.29"
+# alias-multi.example.com = origin.example.com,server="223.5.5.5,119.29.29.29"
 # 为指定域名选择 DoH 服务器。
-doh.example.com = server:https://dns.alidns.com/dns-query
+# doh.example.com = server:https://dns.alidns.com/dns-query
 # 为指定域名设置独立 IP 栈模式。
-ipv6.example.com = ip-mode:prefer-v6
+# ipv6.example.com = ip-mode:prefer-v6
 # 为指定 SSID 选择 DNS 服务器。
-ssid:Example Wi-Fi = server:system
+# ssid:Example Wi-Fi = server:system
 # 为指定 SSID 选择多个 DNS 服务器。
-ssid:Example Guest Wi-Fi = server:"system,223.5.5.5"
+# ssid:Example Guest Wi-Fi = server:"system,223.5.5.5"
 # 将目标 IP 映射到另一个 IP。
-192.0.2.10 = 192.0.2.20
+# 192.0.2.10 = 192.0.2.20
 # 将一个目标 IP 映射到多个固定 IP。
-203.0.113.10 = "192.0.2.21,192.0.2.22"
+# 203.0.113.10 = "192.0.2.21,192.0.2.22"
 
 [Script]
 # Request Script：条件支持 URL、Method、Header 和逻辑组合，第二个 script 参数会传入 $argument。
-request if ${url} ~= /^https:\/\/api\.example\.com\// && ${request.method} == "POST" then script("request.js", "mode=preview") with tag="Request Example", timeout=20, requires_body=true
+# request if ${url} ~= /^https:\/\/api\.example\.com\// && ${request.method} == "POST" then script("request.js", "mode=preview") with tag="Request Example", timeout=20, requires_body=true
 # Response Script：必须包含 URL Guard，可继续匹配原始状态码和响应 Header。
-response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 && ${response.header['Content-Type']} ~= /^application\/json/i then script("response.js") with tag="Response Example", timeout=20, requires_body=true, binary_body_mode=true
+# response if ${url} ~= /^https:\/\/api\.example\.com\// && ${response.status} == 200 && ${response.header['Content-Type']} ~= /^application\/json/i then script("response.js") with tag="Response Example", timeout=20, requires_body=true, binary_body_mode=true
 # Cron Script：支持五段或六段 Cron 表达式；此示例默认关闭。
-cron "0 8 * * *" then script("cron.js") with enable=false, tag="Daily Example", timeout=300
+# cron "0 8 * * *" then script("cron.js") with enable=false, tag="Daily Example", timeout=300
 # Network Changed Script：网络变化时触发；此示例默认关闭。
-network-changed then script("https://raw.githubusercontent.com/Loon0x00/LoonExampleConfig/master/Script/netChanged.js") with enable=false, tag="Network Changed", timeout=30
+# network-changed then script("https://raw.githubusercontent.com/Loon0x00/LoonExampleConfig/master/Script/netChanged.js") with enable=false, tag="Network Changed", timeout=30
 # Generic Script：可从节点或策略组操作中运行，img_url 使用下划线命名；此示例默认关闭。
-generic then script("https://raw.githubusercontent.com/Loon0x00/LoonExampleConfig/master/Script/generic_example.js", `{"action":"locate"}`) with enable=false, tag="Geo Location", img_url="location.fill.viewfinder.system", timeout=30
+# generic then script("https://raw.githubusercontent.com/Loon0x00/LoonExampleConfig/master/Script/generic_example.js", `{"action":"locate"}`) with enable=false, tag="Geo Location", img_url="location.fill.viewfinder.system", timeout=30
 
 [Remote Script]
 # Script 订阅；远程文件中的每一行也应使用新的 Script 表达式语法。
@@ -326,6 +326,24 @@ https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/DNS_Enhanced.lpx,e
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS.lpx,enabled=true
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads.lpx,enabled=true
 https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/ASN_CN.lpx,enabled=false
+
+# IP 拦截、统计拦截和独立应用净化均默认关闭，按需单独启用。
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_HTTPDNS_IP.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Block_Ads_Enhanced.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_12306.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_QQ.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_JD.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Weibo.lpx,enabled=false
+
+# 下方应用插件需要 MitM。仅在核对解密范围后按需启用，不导入第三方脚本。
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_WeChat.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Bilibili.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Amap.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Goofish.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_Taobao.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_BaiduMap.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_PSBC.lpx,enabled=false
+https://raw.githubusercontent.com/suncaomei/Loon/main/plugins/Clean_CITIC.lpx,enabled=false
 
 # Sub-Store 官方完整版，管理入口 https://sub.store
 # 支持订阅转换、合并、节点重命名、过滤、排序及定时同步。

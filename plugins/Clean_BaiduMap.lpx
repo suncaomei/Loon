@@ -1,0 +1,10 @@
+#!name=百度地图广告接口
+#!desc=仅匹配指定广告路径。需 MitM，解密范围涉及整个主机。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/BaiduMap.png
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/(?:newclient\.map\.baidu\.com)(?::443)?\/client\/phpui2\/\?qt=ads(?:&[^#]*)?(?:\?.*)?$/ then reject(204, "")
+
+[MitM]
+hostname = newclient.map.baidu.com

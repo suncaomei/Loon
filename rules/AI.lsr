@@ -161,12 +161,10 @@ DOMAIN,dashscope-intl.aliyuncs.com
 DOMAIN,deepmind.com
 DOMAIN,deepmind.google
 DOMAIN,delta.zed.dev
-DOMAIN,developer.amd.com.cn
 DOMAIN,echo.tracerml.ai
 DOMAIN,geller-pa.googleapis.com
 DOMAIN,gemini.google
 DOMAIN,go.fastrouter.ai
-DOMAIN,host.livekit.cloud
 DOMAIN,hyper.charm.land
 DOMAIN,imagine.meta.com
 DOMAIN,infer.flow7.org
@@ -218,7 +216,6 @@ DOMAIN,token-plan-ams.xiaomimimo.com
 DOMAIN,token-plan-sgp.xiaomimimo.com
 DOMAIN,token-plan.ap-southeast-1.maas.aliyuncs.com
 DOMAIN,trae-api-sg.mchost.guru
-DOMAIN,turn.livekit.cloud
 DOMAIN,vancine.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,xpersona.co

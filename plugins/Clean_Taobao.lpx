@@ -1,0 +1,10 @@
+#!name=淘宝广告接口
+#!desc=仅匹配指定广告路径。需 MitM，解密范围涉及整个主机。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/Taobao.png
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/(?:acs\.m\.taobao\.com)(?::443)?\/gw\/mtop\.alibaba\.advertisementservice\.getadv(?:\/[0-9.]+)?\/?(?:\?.*)?$/ then reject_dict(200)
+
+[MitM]
+hostname = acs.m.taobao.com

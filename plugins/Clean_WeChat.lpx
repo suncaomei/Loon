@@ -1,0 +1,10 @@
+#!name=微信公众号广告
+#!desc=仅匹配指定广告路径。需 MitM，解密范围涉及整个主机。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/Weixin.png
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/(?:mp\.weixin\.qq\.com)(?::443)?\/mp\/(?:getappmsgad|advertisement)(?:\?.*)?$/ then reject_dict(200)
+
+[MitM]
+hostname = mp.weixin.qq.com

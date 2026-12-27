@@ -1,0 +1,7 @@
+#!name=微博开屏广告
+#!desc=按主机拦截，无需解密。若影响功能可单独停用。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/Weibo.png
+
+[Rule]
+DOMAIN,boot.biz.weibo.com,REJECT

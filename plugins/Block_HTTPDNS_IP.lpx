@@ -1,0 +1,16 @@
+#!name=HTTPDNS 指定 IP 拦截
+#!desc=可选。仅匹配已有 IPv4 目标，地址复用可能导致误拦。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/Other_icon/120px/HTTPDNS.png
+
+[Rule]
+IP-CIDR,180.76.76.200/32,REJECT,no-resolve
+IP-CIDR,101.124.19.122/32,REJECT,no-resolve
+IP-CIDR,39.97.128.148/32,REJECT,no-resolve
+IP-CIDR,39.97.130.51/32,REJECT,no-resolve
+IP-CIDR,42.81.232.18/32,REJECT,no-resolve
+IP-CIDR,42.187.182.106/32,REJECT,no-resolve
+IP-CIDR,42.187.182.123/32,REJECT,no-resolve
+IP-CIDR,42.187.184.154/32,REJECT,no-resolve
+IP-CIDR,115.236.121.51/32,REJECT,no-resolve
+IP-CIDR,115.236.121.195/32,REJECT,no-resolve

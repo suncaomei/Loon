@@ -9,6 +9,9 @@
 # 电信
 IP-ASN,4134,DIRECT,no-resolve
 IP-ASN,4809,DIRECT,no-resolve
+IP-ASN,4811,DIRECT,no-resolve
+IP-ASN,4812,DIRECT,no-resolve
+IP-ASN,4835,DIRECT,no-resolve
 
 # 联通
 IP-ASN,4837,DIRECT,no-resolve
@@ -21,8 +24,12 @@ IP-ASN,17623,DIRECT,no-resolve
 IP-ASN,9808,DIRECT,no-resolve
 IP-ASN,56040,DIRECT,no-resolve
 IP-ASN,56041,DIRECT,no-resolve
+IP-ASN,56042,DIRECT,no-resolve
+IP-ASN,56044,DIRECT,no-resolve
 IP-ASN,56046,DIRECT,no-resolve
+IP-ASN,56047,DIRECT,no-resolve
 IP-ASN,56048,DIRECT,no-resolve
+IP-ASN,24400,DIRECT,no-resolve
 
 # 教育网
 IP-ASN,4538,DIRECT,no-resolve

@@ -1,0 +1,10 @@
+#!name=QQ 系广告投放补充
+#!desc=按主机拦截，无需解密。若影响功能可单独停用。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/QQ.png
+
+[Rule]
+DOMAIN,pgdt.gtimg.cn,REJECT
+DOMAIN,pgdt.ugdtimg.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,tangram.e.qq.com,REJECT

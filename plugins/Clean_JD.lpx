@@ -1,0 +1,8 @@
+#!name=京东广告投放
+#!desc=按主机拦截，无需解密。若影响功能可单独停用。
+#!author=Suncaomei
+#!icon=https://raw.githubusercontent.com/suncaomei/Loon/main/icon/App_icon/120px/JD.png
+
+[Rule]
+DOMAIN,dsp-x.jd.com,REJECT
+DOMAIN,bdsp-x.jd.com,REJECT

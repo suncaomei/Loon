@@ -8,6 +8,13 @@
 
 <!-- updates -->
 
+<!-- inventory 33ca20f76cc2629411581c7e3c903a9d7237d1d1b147f56859b8cc5da674cdb6 -->
+### 2027-01-02 · 资源变更
+
+- 仓库文件：更新 plugins/Block_Ads.lpx、更新 rules/AI.lsr、更新 rules/Apple.lsr、更新 rules/China.lsr、更新 rules/Crypto.lsr、更新 rules/GameDownload.lsr、更新 rules/Global.lsr、更新 rules/Google.lsr、更新 rules/HBO.lsr、更新 rules/Microsoft.lsr、更新 rules/Speedtest.lsr、更新 rules/YouTube.lsr、更新 scripts/vendor/cron-sync-artifacts.min.js、更新 scripts/vendor/sub-store-0.min.js、更新 scripts/vendor/sub-store-1.min.js、更新 scripts/vendor/sub-store-parser.loon.min.js。
+- 上游文件：更新 adrules.list、更新 ai.list、更新 cdn.list、更新 cloudflare.list、更新 cn.list、更新 cncidr-resolve.list、更新 cncidr.list、更新 crypto.list、更新 dmca.list、更新 finance.list、更新 forum.list、更新 games-cn.list、更新 games.list、更新 gits.list、更新 google.list、更新 hbo.list、更新 microsoft.list、更新 proxy.list、更新 socialmedia-cn.list、更新 socialmedia.list、更新 speedtest.list、更新 youtube.list、更新 global.list、更新 cron-sync-artifacts.min.js、更新 sub-store-0.min.js、更新 sub-store-1.min.js、更新 sub-store-parser.loon.min.js。
+- 启用规则 375426 → 378988。
+
 <!-- inventory d8d67b2a50c37e25382801ac971ee48d8974c94651286a0d9019c14bf0672b86 -->
 ### 2026-12-28 · 资源变更
 

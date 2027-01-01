@@ -10,28 +10,28 @@
 | [telegram](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/telegram.list) | Telegram | 44 | 26 | 26 | 4 | 14 | Telegram 14 |
 | [tiktok](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/tiktok.list) | TikTok | 121 | 31 | 68 | 22 | 31 | TikTok 31 |
 | [apns](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/apns.list) | ApplePush | 13 | 1 | 3 | 5 | 5 | ApplePush 5 |
-| [ai](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/ai.list) | AI | 293 | 233 | 253 | 15 | 25 | AI 25 |
-| [youtube](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/youtube.list) | YouTube | 178 | 12 | 16 | 1 | 161 | YouTube 161 |
-| [gits](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/gits.list) | GitHub | 71 | 14 | 34 | 1 | 36 | GitHub 36 |
+| [ai](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/ai.list) | AI | 297 | 236 | 256 | 15 | 26 | AI 26 |
+| [youtube](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/youtube.list) | YouTube | 193 | 9 | 17 | 1 | 175 | YouTube 175 |
+| [gits](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/gits.list) | GitHub | 51 | 14 | 14 | 1 | 36 | GitHub 36 |
 | [bilibili](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/bilibili.list) | Bilibili | 53 | 9 | 22 | 0 | 31 | Bilibili 31 |
 | [bahamut](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/bahamut.list) | Bahamut | 5 | 2 | 2 | 0 | 3 | Bahamut 3 |
 | [disney](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/disney.list) | DisneyPlus | 222 | 4 | 4 | 1 | 217 | DisneyPlus 217 |
-| [hbo](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/hbo.list) | HBO | 65 | 7 | 7 | 1 | 57 | HBO 57 |
+| [hbo](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/hbo.list) | HBO | 66 | 7 | 7 | 1 | 58 | HBO 58 |
 | [netflix](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/netflix.list) | Netflix | 146 | 8 | 8 | 86 | 52 | Netflix 52 |
 | [mytvsuper](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/mytvsuper.list) | MyTVSuper | 1 | 1 | 1 | 0 | 0 |  |
-| [crypto](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/crypto.list) | Crypto | 423 | 8 | 10 | 7 | 406 | Crypto 406 |
-| [speedtest](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/speedtest.list) | Speedtest | 9746 | 3 | 19 | 12 | 9715 | Speedtest 9715 |
+| [crypto](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/crypto.list) | Crypto | 424 | 8 | 10 | 7 | 407 | Crypto 407 |
+| [speedtest](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/speedtest.list) | Speedtest | 9753 | 3 | 19 | 12 | 9722 | Speedtest 9722 |
 | [googlefcm](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/googlefcm.list) | Google | 12 | 0 | 12 | 0 | 0 |  |
 | [apple-cn](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/apple-cn.list) | Apple | 169 | 1 | 159 | 0 | 10 | Apple 10 |
 | [microsoft-cn](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/microsoft-cn.list) | Microsoft | 189 | 0 | 157 | 0 | 32 | Microsoft 32 |
 | [onedrive](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/onedrive.list) | Microsoft | 11 | 1 | 3 | 0 | 8 | Microsoft 8 |
-| [games-cn](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/games-cn.list) | China | 406 | 1 | 92 | 0 | 314 | China 314 |
-| [douyin](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/douyin.list) | China | 46 | 2 | 3 | 3 | 40 | China 40 |
-| [socialmedia-cn](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/socialmedia-cn.list) | China | 53 | 5 | 19 | 3 | 31 | China 31 |
-| [iplocation-direct](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/iplocation-direct.list) | China | 25 | 2 | 19 | 1 | 5 | China 5 |
-| [cn](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/cn.list) | China | 105982 | 52 | 432 | 71 | 105479 | China 105479 |
-| [cncidr](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/cncidr.list) | China | 18918 | 0 | 6 | 11750 | 7162 | China 7162 |
-| [cncidr-resolve](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/cncidr-resolve.list) | China | 18918 | 0 | 7168 | 11750 | 0 |  |
+| [games-cn](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/games-cn.list) | China | 408 | 1 | 92 | 0 | 316 | China 316 |
+| [douyin](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/douyin.list) | China | 46 | 2 | 3 | 2 | 41 | China 41 |
+| [socialmedia-cn](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/socialmedia-cn.list) | China | 54 | 5 | 19 | 3 | 32 | China 32 |
+| [iplocation-direct](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/iplocation-direct.list) | China | 25 | 2 | 19 | 0 | 6 | China 6 |
+| [cn](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/cn.list) | China | 106014 | 52 | 437 | 70 | 105507 | China 105507 |
+| [cncidr](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/cncidr.list) | China | 18925 | 0 | 6 | 11760 | 7159 | China 7159 |
+| [cncidr-resolve](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/cncidr-resolve.list) | China | 18925 | 0 | 7165 | 11760 | 0 |  |
 | [apple-proxy](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/apple-proxy.list) | Global | 37 | 2 | 33 | 0 | 4 | Global 4 |
 | [apple-tv](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/apple-tv.list) | Global | 8 | 0 | 8 | 0 | 0 |  |
 | [abema](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/abema.list) | Global | 21 | 0 | 0 | 0 | 21 | Global 21 |
@@ -45,53 +45,53 @@
 | [twitch](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/twitch.list) | Global | 35 | 2 | 2 | 0 | 33 | Global 33 |
 | [paypal](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/paypal.list) | Global | 245 | 0 | 12 | 0 | 233 | Global 233 |
 | [iplocation-proxy](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/iplocation-proxy.list) | Global | 165 | 6 | 108 | 17 | 40 | Global 40 |
-| [cdn](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/cdn.list) | GameDownload | 6840 | 56 | 503 | 125 | 6212 | GameDownload 6212 |
+| [cdn](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/cdn.list) | GameDownload | 6845 | 56 | 503 | 126 | 6216 | GameDownload 6216 |
 | [httpdns](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/httpdns.list) | Block_HTTPDNS | 101 | 0 | 56 | 43 | 2 | Block_HTTPDNS 2 |
-| [adrules](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/adrules.list) | Block_Ads | 231313 | 2 | 5967 | 504 | 224842 | Block_Ads 224842 |
-| [apple](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/apple.list) | Apple | 1435 | 12 | 95 | 10 | 1330 | Apple 1330 |
-| [microsoft](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/microsoft.list) | Microsoft | 642 | 38 | 221 | 38 | 383 | Microsoft 383 |
-| [google](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/google.list) | Google | 7550 | 32 | 260 | 3693 | 3597 | Google 3597 |
-| [games](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/games.list) | Global | 1320 | 25 | 503 | 61 | 756 | GameDownload 1、Global 731、Steam 24 |
-| [socialmedia](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/socialmedia.list) | Global | 863 | 50 | 82 | 74 | 707 | Facebook 160、Global 541、Twitter 6 |
-| [dmca](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/dmca.list) | China | 1368 | 0 | 92 | 120 | 1156 | China 1156 |
-| [finance](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/finance.list) | Global | 1272 | 0 | 271 | 57 | 944 | Global 944 |
+| [adrules](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/adrules.list) | Block_Ads | 234826 | 6 | 6005 | 503 | 228318 | Block_Ads 228318 |
+| [apple](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/apple.list) | Apple | 1435 | 12 | 94 | 10 | 1331 | Apple 1331 |
+| [microsoft](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/microsoft.list) | Microsoft | 645 | 38 | 221 | 38 | 386 | Microsoft 386 |
+| [google](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/google.list) | Google | 7602 | 33 | 276 | 3740 | 3586 | Google 3586 |
+| [games](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/games.list) | Global | 1323 | 25 | 504 | 61 | 758 | GameDownload 1、Global 733、Steam 24 |
+| [socialmedia](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/socialmedia.list) | Global | 865 | 50 | 83 | 73 | 709 | Facebook 160、Global 543、Twitter 6 |
+| [dmca](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/dmca.list) | China | 1369 | 0 | 92 | 120 | 1157 | China 1157 |
+| [finance](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/finance.list) | Global | 1276 | 0 | 271 | 58 | 947 | Global 947 |
 | [ecommerce](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/ecommerce.list) | Global | 1517 | 3 | 169 | 176 | 1172 | Global 1172 |
-| [forum](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/forum.list) | Global | 113 | 6 | 16 | 18 | 79 | Global 79 |
-| [cloudflare](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/cloudflare.list) | Global | 990 | 0 | 80 | 81 | 829 | Global 829 |
-| [gfw](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/gfw.list) | Global | 4591 | 162 | 757 | 485 | 3349 | Global 3349 |
-| [proxy](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/proxy.list) | Global | 26863 | 384 | 11006 | 2082 | 13775 | Global 13775 |
+| [forum](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/forum.list) | Global | 114 | 6 | 16 | 18 | 80 | Global 80 |
+| [cloudflare](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/cloudflare.list) | Global | 993 | 0 | 80 | 82 | 831 | Global 831 |
+| [gfw](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/gfw.list) | Global | 4591 | 163 | 760 | 486 | 3345 | Global 3345 |
+| [proxy](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/proxy.list) | Global | 26895 | 386 | 11030 | 2090 | 13775 | Global 13775 |
 | [tld-proxy](https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/loon/tld-proxy.list) | Global | 817 | 0 | 0 | 326 | 491 | Global 491 |
 
 ## 本仓库业务规则集
 
 | 文件 | 基线 | 净新增 | 合计 |
 | --- | ---: | ---: | ---: |
-| [AI](../rules/AI.lsr) | 476 | 25 | 501 |
-| [Apple](../rules/Apple.lsr) | 12 | 1340 | 1352 |
+| [AI](../rules/AI.lsr) | 512 | 26 | 538 |
+| [Apple](../rules/Apple.lsr) | 12 | 1341 | 1353 |
 | [ApplePush](../rules/ApplePush.lsr) | 1 | 5 | 6 |
 | [Bahamut](../rules/Bahamut.lsr) | 2 | 3 | 5 |
 | [Bilibili](../rules/Bilibili.lsr) | 9 | 31 | 40 |
-| [China](../rules/China.lsr) | 42 | 114187 | 114229 |
-| [Crypto](../rules/Crypto.lsr) | 8 | 406 | 414 |
+| [China](../rules/China.lsr) | 42 | 114218 | 114260 |
+| [Crypto](../rules/Crypto.lsr) | 8 | 407 | 415 |
 | [DisneyPlus](../rules/DisneyPlus.lsr) | 5 | 217 | 222 |
 | [Epic](../rules/Epic.lsr) | 4 | 0 | 4 |
 | [Facebook](../rules/Facebook.lsr) | 13 | 160 | 173 |
-| [GameDownload](../rules/GameDownload.lsr) | 23 | 6213 | 6236 |
+| [GameDownload](../rules/GameDownload.lsr) | 23 | 6217 | 6240 |
 | [GitHub](../rules/GitHub.lsr) | 11 | 36 | 47 |
-| [Global](../rules/Global.lsr) | 26 | 22333 | 22359 |
-| [Google](../rules/Google.lsr) | 20 | 3597 | 3617 |
-| [HBO](../rules/HBO.lsr) | 7 | 57 | 64 |
+| [Global](../rules/Global.lsr) | 26 | 22339 | 22365 |
+| [Google](../rules/Google.lsr) | 20 | 3586 | 3606 |
+| [HBO](../rules/HBO.lsr) | 7 | 58 | 65 |
 | [LAN](../rules/LAN.lsr) | 28 | 120 | 148 |
-| [Microsoft](../rules/Microsoft.lsr) | 20 | 423 | 443 |
+| [Microsoft](../rules/Microsoft.lsr) | 20 | 426 | 446 |
 | [MyTVSuper](../rules/MyTVSuper.lsr) | 2 | 0 | 2 |
 | [Netflix](../rules/Netflix.lsr) | 9 | 52 | 61 |
 | [PlayStation](../rules/PlayStation.lsr) | 4 | 0 | 4 |
 | [Scholar](../rules/Scholar.lsr) | 11 | 0 | 11 |
-| [Speedtest](../rules/Speedtest.lsr) | 3 | 9715 | 9718 |
+| [Speedtest](../rules/Speedtest.lsr) | 3 | 9722 | 9725 |
 | [Steam](../rules/Steam.lsr) | 9 | 24 | 33 |
 | [Telegram](../rules/Telegram.lsr) | 31 | 14 | 45 |
 | [TikTok](../rules/TikTok.lsr) | 62 | 31 | 93 |
 | [Twitter](../rules/Twitter.lsr) | 6 | 6 | 12 |
 | [WeChat](../rules/WeChat.lsr) | 8 | 0 | 8 |
 | [Xbox](../rules/Xbox.lsr) | 5 | 0 | 5 |
-| [YouTube](../rules/YouTube.lsr) | 13 | 161 | 174 |
+| [YouTube](../rules/YouTube.lsr) | 13 | 175 | 188 |

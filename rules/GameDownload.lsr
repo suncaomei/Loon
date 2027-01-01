@@ -815,6 +815,7 @@ DOMAIN,cdn.javmiku.com
 DOMAIN,cdn.jetboost.io
 DOMAIN,cdn.jetphotos.com
 DOMAIN,cdn.jitbit.com
+DOMAIN,cdn.jjdsn.site
 DOMAIN,cdn.joincommunity.xyz
 DOMAIN,cdn.joinhoney.com
 DOMAIN,cdn.jolipage.co
@@ -1749,7 +1750,6 @@ DOMAIN,ftp-gnu-org.ip-connect.vn.ua
 DOMAIN,ftp-nyc.osuosl.org
 DOMAIN,ftp-osl.osuosl.org
 DOMAIN,ftp-stud.hs-esslingen.de
-DOMAIN,ftp.acc.umu.se
 DOMAIN,ftp.agdsn.de
 DOMAIN,ftp.agh.edu.pl
 DOMAIN,ftp.aha.ru
@@ -2272,6 +2272,7 @@ DOMAIN,img.fortawesome.com
 DOMAIN,img.freepik.com
 DOMAIN,img.fzf404.art
 DOMAIN,img.gs
+DOMAIN,img.gurenla.com
 DOMAIN,img.hellofresh.com
 DOMAIN,img.helpnetsecurity.com
 DOMAIN,img.hentaihaven.xxx
@@ -4373,6 +4374,7 @@ DOMAIN,wac-cdn.atlassian.com
 DOMAIN,waitlisted.co
 DOMAIN,wall-ui-cdn.p.aws.economist.com
 DOMAIN,wandi-6402.kxcdn.com
+DOMAIN,watch.tableplus.com
 DOMAIN,wctour-images.worldchess.com
 DOMAIN,weather.istatmenus.app
 DOMAIN,web-api-cdn.ground.news
@@ -4456,6 +4458,7 @@ DOMAIN,www.gutscheinrausch.de
 DOMAIN,www.pngmart.com
 DOMAIN,www.tbstat.com
 DOMAIN,www.typescriptlang.org
+DOMAIN,wwwfile.realtek.com
 DOMAIN,wwwimages2.adobe.com
 DOMAIN,xenia.sote.hu
 DOMAIN,ximage.c-spanvideo.org
@@ -4638,6 +4641,7 @@ DOMAIN-SUFFIX,bestjavcdn.com
 DOMAIN-SUFFIX,betterstackcdn.com
 DOMAIN-SUFFIX,bftuvip.com
 DOMAIN-SUFFIX,bfzypic.com
+DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bgstatic.com
 DOMAIN-SUFFIX,biccam.com
 DOMAIN-SUFFIX,bigcdn.cc
@@ -5011,6 +5015,7 @@ DOMAIN-SUFFIX,fsmg.org.nz
 DOMAIN-SUFFIX,fsvod1.com
 DOMAIN-SUFFIX,ftcdn.net
 DOMAIN-SUFFIX,ftp-master.debian.org
+DOMAIN-SUFFIX,ftp.acc.umu.se
 DOMAIN-SUFFIX,ftp.debian.org
 DOMAIN-SUFFIX,ftp2.de.debian.org
 DOMAIN-SUFFIX,futurecdn.net
@@ -5925,7 +5930,6 @@ DOMAIN-SUFFIX,s3.us-gov-east-1.amazonaws.com
 DOMAIN-SUFFIX,s3.us-gov-west-1.amazonaws.com
 DOMAIN-SUFFIX,s3.us-west-002.backblazeb2.com
 DOMAIN-SUFFIX,s3.us-west-1.amazonaws.com
-DOMAIN-SUFFIX,s3.us-west-2.amazonaws.com
 DOMAIN-SUFFIX,s3.wasabisys.com
 DOMAIN-SUFFIX,s3.yandex.net
 DOMAIN-SUFFIX,sascdn.com

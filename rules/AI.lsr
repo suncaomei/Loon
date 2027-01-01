@@ -64,6 +64,7 @@ DOMAIN,alkalimakersuiteapplets.pa.clients6.google.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic.com.cdn.cloudflare.net
+DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
 DOMAIN,antigravity.static.usercontent.goog
@@ -77,6 +78,7 @@ DOMAIN,ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com
 DOMAIN,ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com
 DOMAIN,ark-content-generation-v2-ap-southeast-1.tos-ap-southeast-1.volces.com
 DOMAIN,ark.ap-southeast.bytepluses.com
+DOMAIN,arpeggi-prod-public.s3.us-west-2.amazonaws.com
 DOMAIN,asia-northeast1-texttospeech.googleapis.com
 DOMAIN,asia-southeast1-texttospeech.googleapis.com
 DOMAIN,assets.msn.com
@@ -103,6 +105,10 @@ DOMAIN,copilot-telemetry-service.githubusercontent.com
 DOMAIN,copilot-telemetry.githubusercontent.com
 DOMAIN,copilot-workspace.githubnext.com
 DOMAIN,copilotprodattachments.blob.core.windows.net
+DOMAIN,d-id-animations-prod.s3.us-west-2.amazonaws.com
+DOMAIN,d-id-clips-prod.s3.us-west-2.amazonaws.com
+DOMAIN,d-id-public-bucket.s3.us-west-2.amazonaws.com
+DOMAIN,d-id-talks-prod.s3.us-west-2.amazonaws.com
 DOMAIN,daily-cloudcode-pa.googleapis.com
 DOMAIN,default.exp-tas.com
 DOMAIN,developer.meta.com
@@ -125,9 +131,11 @@ DOMAIN,images.higgs.ai
 DOMAIN,images.workoscdn.com
 DOMAIN,img-1336283408.cos.accelerate.myqcloud.com
 DOMAIN,integrate.api.nvidia.com
+DOMAIN,jetski-webchannel.googleapis.com
 DOMAIN,kieai.redpandaai.co
 DOMAIN,labs.google
 DOMAIN,labstailwind.pa.googleapis.com
+DOMAIN,lh3.googleusercontent.com
 DOMAIN,llama.developer.meta.com
 DOMAIN,northamerica-northeast1-texttospeech.googleapis.com
 DOMAIN,notebooklm-pa.googleapis.com
@@ -156,6 +164,8 @@ DOMAIN,production-copilot-host.webpubsub.azure.com
 DOMAIN,production-openaicom-storage.azureedge.net
 DOMAIN,prompt-to-audio.lovable.app
 DOMAIN,q-developer-integration.us-east-1.api.aws
+DOMAIN,rh-hk-canvas-files.xiaoyaoyou.com
+DOMAIN,rh-hk-images.xiaoyaoyou.com
 DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,runway-static-assets.s3.amazonaws.com
 DOMAIN,servd-anthropic-website.b-cdn.net
@@ -166,6 +176,7 @@ DOMAIN,speech.azure.us
 DOMAIN,speech.microsoft.com
 DOMAIN,static-oiioii-sg.hogiai.cn
 DOMAIN,static.aiquickdraw.com
+DOMAIN,stitch.googleapis.com
 DOMAIN,storage.googleapis.com
 DOMAIN,sydney.bing.com
 DOMAIN,tempfile.aiquickdraw.com
@@ -176,12 +187,14 @@ DOMAIN,us-central1-speechifymobile.cloudfunctions.net
 DOMAIN,us-central1-texttospeech.googleapis.com
 DOMAIN,us-texttospeech.googleapis.com
 DOMAIN,v16-cc.capcut.com
+DOMAIN,weave.figma.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,workos.imgix.net
 DOMAIN,www.clawhub.com
 DOMAIN-SUFFIX,302.ai
 DOMAIN-SUFFIX,abtestvm-sg.bytedance.com
+DOMAIN-SUFFIX,acestudio.ai
 DOMAIN-SUFFIX,agentclientprotocol.com
 DOMAIN-SUFFIX,ai.cloudflare.com
 DOMAIN-SUFFIX,ai.com
@@ -191,6 +204,7 @@ DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,aidemos.meta.com
 DOMAIN-SUFFIX,aihubmix.com
 DOMAIN-SUFFIX,aiva.ai
+DOMAIN-SUFFIX,akool.com
 DOMAIN-SUFFIX,ampcode.com
 DOMAIN-SUFFIX,ampworkers.com
 DOMAIN-SUFFIX,ant.dev
@@ -199,7 +213,9 @@ DOMAIN-SUFFIX,anthropic.team
 DOMAIN-SUFFIX,antigravity.google.com
 DOMAIN-SUFFIX,antspace.dev
 DOMAIN-SUFFIX,anythingllm.com
+DOMAIN-SUFFIX,arcads.ai
 DOMAIN-SUFFIX,arena.ai
+DOMAIN-SUFFIX,arpeggi.io
 DOMAIN-SUFFIX,artificialanalysis.ai
 DOMAIN-SUFFIX,atmeta.com
 DOMAIN-SUFFIX,augmentcode.com
@@ -210,7 +226,10 @@ DOMAIN-SUFFIX,bard.google.com
 DOMAIN-SUFFIX,beatoven.ai
 DOMAIN-SUFFIX,bfl.ai
 DOMAIN-SUFFIX,bolt.new
+DOMAIN-SUFFIX,boomy.com
 DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com
+DOMAIN-SUFFIX,captions-cdn.xyz
+DOMAIN-SUFFIX,captions.ai
 DOMAIN-SUFFIX,cartesia.ai
 DOMAIN-SUFFIX,cdn-luma.com
 DOMAIN-SUFFIX,character.ai
@@ -250,6 +269,7 @@ DOMAIN-SUFFIX,copilot-stg.com
 DOMAIN-SUFFIX,copilot.cloud.microsoft
 DOMAIN-SUFFIX,copilot.com
 DOMAIN-SUFFIX,coze.com
+DOMAIN-SUFFIX,creatify.ai
 DOMAIN-SUFFIX,crewai.com
 DOMAIN-SUFFIX,crixet.com
 DOMAIN-SUFFIX,cursor-cdn.com
@@ -258,6 +278,7 @@ DOMAIN-SUFFIX,cursor.sh
 DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,cursorvm.com
 DOMAIN-SUFFIX,customvoice.api.speech.microsoft.com
+DOMAIN-SUFFIX,d-id.com
 DOMAIN-SUFFIX,deepgram.com
 DOMAIN-SUFFIX,deepinfra.com
 DOMAIN-SUFFIX,deepmind.com
@@ -289,6 +310,8 @@ DOMAIN-SUFFIX,falrun.com
 DOMAIN-SUFFIX,firefly.adobe.com
 DOMAIN-SUFFIX,firefly.adobe.io
 DOMAIN-SUFFIX,fish.audio
+DOMAIN-SUFFIX,flora.ai
+DOMAIN-SUFFIX,florafauna.ai
 DOMAIN-SUFFIX,flova.ai
 DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,flow.google.com
@@ -299,6 +322,7 @@ DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.gstatic.com
 DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,genspark.ai
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,grammarly.com
 DOMAIN-SUFFIX,grazie.ai
 DOMAIN-SUFFIX,grazie.aws.intellij.net
@@ -310,6 +334,7 @@ DOMAIN-SUFFIX,h2o.ai
 DOMAIN-SUFFIX,hailuoai.video
 DOMAIN-SUFFIX,happyhorse.com
 DOMAIN-SUFFIX,happywan.com
+DOMAIN-SUFFIX,hedra.com
 DOMAIN-SUFFIX,hermes-agent.nousresearch.com
 DOMAIN-SUFFIX,heygen.ai
 DOMAIN-SUFFIX,heygen.com
@@ -329,6 +354,8 @@ DOMAIN-SUFFIX,jules.google.com
 DOMAIN-SUFFIX,kie.ai
 DOMAIN-SUFFIX,kilo.ai
 DOMAIN-SUFFIX,kilo.codes
+DOMAIN-SUFFIX,kits.ai
+DOMAIN-SUFFIX,kitsstorage.com
 DOMAIN-SUFFIX,krea.ai
 DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,labs.google.com
@@ -336,7 +363,6 @@ DOMAIN-SUFFIX,langchain.com
 DOMAIN-SUFFIX,lcicat.org
 DOMAIN-SUFFIX,lcicollections.org
 DOMAIN-SUFFIX,leonardo.ai
-DOMAIN-SUFFIX,lf3-static.bytednsdoc.com
 DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamameta.net
 DOMAIN-SUFFIX,lmarena.ai
@@ -358,11 +384,13 @@ DOMAIN-SUFFIX,mcpservertest.online
 DOMAIN-SUFFIX,metaaiusercontent.com
 DOMAIN-SUFFIX,metaaivm.com
 DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,mirage.app
 DOMAIN-SUFFIX,modelcontextprotocol.com
 DOMAIN-SUFFIX,modelcontextprotocol.io
 DOMAIN-SUFFIX,modelcontextprotocol.net
 DOMAIN-SUFFIX,modelcontextprotocol.org
 DOMAIN-SUFFIX,mozilla.ai
+DOMAIN-SUFFIX,mubert.com
 DOMAIN-SUFFIX,mureka.ai
 DOMAIN-SUFFIX,murf.ai
 DOMAIN-SUFFIX,muse.ai
@@ -392,6 +420,7 @@ DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,openart.ai
 DOMAIN-SUFFIX,openclaw.ai
 DOMAIN-SUFFIX,openspec.dev
+DOMAIN-SUFFIX,opus.pro
 DOMAIN-SUFFIX,otter.ai
 DOMAIN-SUFFIX,oystermercury.top
 DOMAIN-SUFFIX,phind.com
@@ -400,6 +429,7 @@ DOMAIN-SUFFIX,pika.art
 DOMAIN-SUFFIX,pixverse.ai
 DOMAIN-SUFFIX,plannotator.ai
 DOMAIN-SUFFIX,poecdn.net
+DOMAIN-SUFFIX,pollo.ai
 DOMAIN-SUFFIX,producer.ai
 DOMAIN-SUFFIX,q.eu-central-1.amazonaws.com
 DOMAIN-SUFFIX,q.us-east-1.amazonaws.com
@@ -415,6 +445,7 @@ DOMAIN-SUFFIX,replit.app
 DOMAIN-SUFFIX,replit.com
 DOMAIN-SUFFIX,replit.dev
 DOMAIN-SUFFIX,riffusion.com
+DOMAIN-SUFFIX,runninghub.ai
 DOMAIN-SUFFIX,runway.com
 DOMAIN-SUFFIX,runwayml.com
 DOMAIN-SUFFIX,seaart.ai
@@ -433,9 +464,11 @@ DOMAIN-SUFFIX,speechify.com
 DOMAIN-SUFFIX,spicywriter.com
 DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,stableaudio.com
-DOMAIN-SUFFIX,starling.zijieapi.com
 DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,stitch.google.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
+DOMAIN-SUFFIX,submagic.co
+DOMAIN-SUFFIX,submagic.pro
 DOMAIN-SUFFIX,suno.ai
 DOMAIN-SUFFIX,suno.com
 DOMAIN-SUFFIX,synthesia.io
@@ -444,11 +477,13 @@ DOMAIN-SUFFIX,tabnine.com
 DOMAIN-SUFFIX,talkai.info
 DOMAIN-SUFFIX,tapnow.ai
 DOMAIN-SUFFIX,tapnow.plus
+DOMAIN-SUFFIX,tdacestudio.com
 DOMAIN-SUFFIX,together.xyz
 DOMAIN-SUFFIX,topview.ai
 DOMAIN-SUFFIX,topviewai.app
 DOMAIN-SUFFIX,trae-api-sg.mchost.guru
 DOMAIN-SUFFIX,trae.ai
+DOMAIN-SUFFIX,traecdn.ai
 DOMAIN-SUFFIX,treblo.com
 DOMAIN-SUFFIX,tripo3d.ai
 DOMAIN-SUFFIX,tron-sg.bytelemon.com
@@ -470,6 +505,7 @@ DOMAIN-SUFFIX,viggle.ai
 DOMAIN-SUFFIX,voice.speech.microsoft.com
 DOMAIN-SUFFIX,wan.video
 DOMAIN-SUFFIX,wavespeed.ai
+DOMAIN-SUFFIX,weavy.ai
 DOMAIN-SUFFIX,windsurf.build
 DOMAIN-SUFFIX,windsurf.com
 DOMAIN-SUFFIX,you.com
@@ -504,3 +540,4 @@ DOMAIN-SUFFIX,qwen.com
 DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,tabbit.ai
 DOMAIN-SUFFIX,themeforest.net
+DOMAIN-SUFFIX,workbuddy.ai
